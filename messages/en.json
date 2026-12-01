@@ -188,6 +188,11 @@
     "addSuccess": "Address added",
     "updateSuccess": "Address updated",
     "deleteSuccess": "Address deleted",
-    "actionError": "Something went wrong. Please try again."
+    "actionError": "Something went wrong. Please try again.",
+    "loading": "Loading your addresses...",
+    "countryLabel": "Country",
+    "searchCountry": "Search country",
+    "noCountry": "No country found",
+    "locationError": "We couldn't get your location. Please allow location access and try again."
   }
 }
