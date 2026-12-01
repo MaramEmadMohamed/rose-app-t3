@@ -48,7 +48,11 @@ export function AddressesDialog({
     <Dialog open={isOpen} onOpenChange={handleOpenChange}>
       <DialogTrigger render={trigger} />
 
-      <DialogContent className="max-h-[90vh] overflow-y-auto rounded-2xl p-6 sm:max-w-[850px]">
+      {/* No X button here: Figma has none, and Esc or a click outside closes it. */}
+      <DialogContent
+        showCloseButton={false}
+        className="max-h-[90vh] overflow-y-auto rounded-2xl p-6 sm:max-w-[850px]"
+      >
         {view.name === "list" && (
           <AddressList
             onAdd={() => setView({ name: "add" })}

@@ -3,6 +3,7 @@
 import { useTranslations } from "next-intl";
 
 import { AddressCard } from "@/components/addresses/address-card";
+import { ADD_ADDRESS_BUTTON_CLASS_NAME } from "@/components/addresses/address-styles";
 import { Button } from "@/components/ui/button";
 import { DialogTitle } from "@/components/ui/dialog";
 import { useAddresses } from "@/hooks/use-addresses";
@@ -18,11 +19,11 @@ export function AddressList({ onAdd, onEdit }: AddressListProps) {
   const t = useTranslations("Addresses");
 
   // Query
-  const { data: addresses, isPending, isError } = useAddresses();
+  const { data: addresses = [], isLoading, isError } = useAddresses();
 
   // Functions
   function renderAddresses() {
-    if (isPending) {
+    if (isLoading) {
       return <p className="text-soft text-center">{t("loading")}</p>;
     }
 
@@ -38,8 +39,9 @@ export function AddressList({ onAdd, onEdit }: AddressListProps) {
       return <p className="text-soft text-center">{t("empty")}</p>;
     }
 
+    // pe-4 leaves room for the buttons that sit on each card's border.
     return (
-      <ul className="flex flex-col gap-6">
+      <ul className="flex flex-col gap-9 pe-4">
         {addresses.map((address) => (
           <AddressCard key={address.id} address={address} onEdit={onEdit} />
         ))}
@@ -49,15 +51,14 @@ export function AddressList({ onAdd, onEdit }: AddressListProps) {
 
   return (
     <div className="flex flex-col gap-9">
-      <div className="border-muted flex flex-wrap items-center justify-between gap-4 border-b pb-4">
-        <DialogTitle className="text-plain text-3xl font-semibold">
+      <div className="border-muted flex flex-wrap items-center justify-between gap-4 border-b pb-3">
+        <DialogTitle className="text-plain text-3xl leading-none font-bold">
           {t("title")}
         </DialogTitle>
         <Button
           type="button"
-          size="lg"
           onClick={onAdd}
-          className="bg-primary-fade text-primary-saturated hover:bg-primary-faint"
+          className={ADD_ADDRESS_BUTTON_CLASS_NAME}
         >
           {t("addNew")}
         </Button>

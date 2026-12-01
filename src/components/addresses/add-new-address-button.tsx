@@ -3,6 +3,7 @@
 import { useTranslations } from "next-intl";
 
 import { AddressesDialog } from "@/components/addresses/addresses-dialog";
+import { ADD_ADDRESS_BUTTON_CLASS_NAME } from "@/components/addresses/address-styles";
 import { Button } from "@/components/ui/button";
 import { cn } from "@/lib/utils";
 
@@ -22,11 +23,7 @@ export function AddNewAddressButton({ className }: AddNewAddressButtonProps) {
       trigger={
         <Button
           type="button"
-          size="lg"
-          className={cn(
-            "bg-primary-fade text-primary-saturated hover:bg-primary-faint",
-            className,
-          )}
+          className={cn(ADD_ADDRESS_BUTTON_CLASS_NAME, className)}
         >
           {t("addNew")}
         </Button>

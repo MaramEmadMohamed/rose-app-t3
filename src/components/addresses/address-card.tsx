@@ -1,6 +1,6 @@
 "use client";
 
-import { MapPin, Pencil, Phone } from "lucide-react";
+import { MapPin, PenLine, Phone } from "lucide-react";
 import { useTranslations } from "next-intl";
 
 import { DeleteAddressDialog } from "@/components/addresses/delete-address-dialog";
@@ -17,43 +17,49 @@ export function AddressCard({ address, onEdit }: AddressCardProps) {
   const t = useTranslations("Addresses");
 
   return (
-    <li className="flex items-center gap-3">
-      <fieldset className="border-muted flex min-w-0 flex-1 flex-col gap-3 rounded-2xl border px-4 pb-4">
-        <legend className="text-primary-saturated px-2 text-2xl font-semibold">
-          {address.title}
-        </legend>
+    <li className="border-soft hover:border-primary-saturated relative flex flex-col gap-4 rounded-[12px] border ps-4 pe-9 pt-6 pb-5">
+      {/* The name and the buttons sit on the card border, like in Figma. */}
+      <h3 className="bg-popover text-primary-saturated absolute start-3 -top-4.5 p-1.5 text-2xl leading-none font-semibold">
+        {address.title}
+      </h3>
 
-        <div className="flex flex-wrap items-center justify-between gap-3">
-          <p className="text-plain flex items-center gap-3 text-2xl font-medium">
-            <span className="bg-success text-inverse flex size-9 items-center justify-center rounded-full">
-              <MapPin aria-hidden className="size-5" />
-            </span>
-            {address.city}
-          </p>
-
-          {address.phone && (
-            <p dir="ltr" className="text-soft flex items-center gap-2 text-lg">
-              <Phone aria-hidden className="size-5" />
-              {address.phone}
-            </p>
-          )}
-        </div>
-
-        <p className="bg-subtle text-soft self-start rounded-md px-2.5 py-1">
-          {address.street}
+      <div className="flex flex-wrap items-center justify-between gap-3">
+        <p className="text-plain flex items-center gap-2.5 text-2xl leading-none font-semibold">
+          <span className="bg-success text-inverse flex size-8.25 items-center justify-center rounded-full">
+            <MapPin aria-hidden className="size-5" />
+          </span>
+          <span dir="auto">{address.city}</span>
         </p>
-      </fieldset>
 
-      <div className="flex flex-col gap-3">
+        {address.phone && (
+          <p
+            dir="ltr"
+            className="text-default flex items-center gap-1.5 text-lg leading-none font-medium"
+          >
+            <Phone aria-hidden className="text-plain size-6" />
+            {address.phone}
+          </p>
+        )}
+      </div>
+
+      {/* dir="auto": an English address keeps its number at the start, even on the Arabic page. */}
+      <p
+        dir="auto"
+        className="bg-muted text-plain self-start rounded-full px-3 py-1 text-base leading-none font-medium"
+      >
+        {address.street}
+      </p>
+
+      <div className="absolute -end-4.5 top-1/2 flex -translate-y-1/2 flex-col gap-1.5">
         <Button
           type="button"
           variant="outline"
           size="icon-lg"
           aria-label={t("editAddress")}
           onClick={() => onEdit(address)}
-          className="rounded-full"
+          className="border-default bg-subtle text-plain rounded-full"
         >
-          <Pencil aria-hidden />
+          <PenLine aria-hidden className="size-4.5" />
         </Button>
         <DeleteAddressDialog addressId={address.id} />
       </div>

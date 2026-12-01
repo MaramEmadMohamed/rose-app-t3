@@ -1,6 +1,6 @@
 "use client";
 
-import { Trash2 } from "lucide-react";
+import { Trash, Trash2 } from "lucide-react";
 import { useTranslations } from "next-intl";
 
 import { Button } from "@/components/ui/button";
@@ -36,32 +36,37 @@ export function DeleteAddressDialog({ addressId }: DeleteAddressDialogProps) {
           />
         }
       >
-        <Trash2 aria-hidden />
+        <Trash2 aria-hidden className="size-4.5" />
       </DialogTrigger>
 
-      <DialogContent className="flex flex-col items-center gap-8 rounded-2xl p-6 sm:max-w-sm">
-        <span className="bg-subtle flex size-22 items-center justify-center rounded-full">
-          <span className="bg-muted text-soft flex size-16 items-center justify-center rounded-full">
-            <Trash2 aria-hidden className="size-7" />
+      <DialogContent className="flex flex-col items-center gap-7.5 rounded-2xl p-6 pt-18 sm:max-w-118.5">
+        <span className="bg-muted flex size-26.25 items-center justify-center rounded-full">
+          <span className="bg-soft text-plain flex size-17.5 items-center justify-center rounded-full">
+            <Trash aria-hidden className="size-7.25" />
           </span>
         </span>
 
-        <DialogTitle className="text-plain text-center text-lg font-medium">
+        <DialogTitle className="text-plain text-center text-xl leading-none font-semibold">
           {t("deleteQuestion")}
         </DialogTitle>
 
-        <div className="grid w-full grid-cols-2 gap-2">
+        <div className="mt-12 grid w-full grid-cols-2 gap-2.5">
           <DialogClose
-            render={<Button type="button" variant="outline" size="lg" />}
+            render={
+              <Button
+                type="button"
+                variant="outline"
+                className="border-default bg-subtle text-plain h-11 rounded-xl text-base"
+              />
+            }
           >
             {t("cancel")}
           </DialogClose>
           <Button
             type="button"
-            size="lg"
             disabled={deleteAddress.isPending}
             onClick={() => deleteAddress.mutate(addressId)}
-            className="bg-danger text-inverse hover:bg-danger-saturated"
+            className="bg-danger text-inverse hover:bg-danger-saturated h-11 rounded-xl text-base"
           >
             {t("confirm")}
           </Button>

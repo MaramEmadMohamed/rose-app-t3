@@ -1,12 +1,13 @@
 "use client";
 
 import { zodResolver } from "@hookform/resolvers/zod";
-import { ArrowLeft, LocateFixed } from "lucide-react";
+import { ArrowLeft, MapPinHouse } from "lucide-react";
 import { useTranslations } from "next-intl";
 import { useState } from "react";
 import { Controller, useForm, useWatch } from "react-hook-form";
 
 import { AddressSteps } from "@/components/addresses/address-steps";
+import { FORM_BUTTON_CLASS_NAME } from "@/components/addresses/address-styles";
 import { Button } from "@/components/ui/button";
 import { DialogTitle } from "@/components/ui/dialog";
 import { Field } from "@/components/ui/field";
@@ -146,7 +147,7 @@ export function AddressForm({ address, onDone }: AddressFormProps) {
       onSubmit={handleSubmit(onSubmit)}
       className="flex flex-col gap-4"
     >
-      <DialogTitle className="text-plain text-3xl font-semibold">
+      <DialogTitle className="text-plain text-3xl leading-none font-bold">
         {isEditing ? t("updateTitle") : t("addTitle")}
       </DialogTitle>
 
@@ -154,7 +155,7 @@ export function AddressForm({ address, onDone }: AddressFormProps) {
 
       {step === 1 && (
         <>
-          <h3 className="text-primary-saturated border-muted border-b pb-2 text-2xl">
+          <h3 className="text-primary-saturated border-muted border-b pb-3 text-2xl leading-none font-medium">
             {t("stepDetails")}
           </h3>
 
@@ -188,8 +189,8 @@ export function AddressForm({ address, onDone }: AddressFormProps) {
             <Label htmlFor="address-street">{t("street")}</Label>
             <Textarea
               id="address-street"
-              rows={5}
               autoComplete="street-address"
+              className="min-h-37.5"
               placeholder={t("streetPlaceholder")}
               aria-invalid={Boolean(errors.street)}
               aria-describedby={errors.street && "address-street-error"}
@@ -223,9 +224,8 @@ export function AddressForm({ address, onDone }: AddressFormProps) {
 
           <Button
             type="button"
-            size="lg"
             onClick={goToLocationStep}
-            className="mt-4 w-full"
+            className={FORM_BUTTON_CLASS_NAME}
           >
             {t("next")}
           </Button>
@@ -234,17 +234,16 @@ export function AddressForm({ address, onDone }: AddressFormProps) {
 
       {step === 2 && (
         <>
-          <div className="border-muted flex items-center gap-3 border-b pb-2">
+          <div className="border-muted flex items-center gap-4 border-b pb-3">
             <Button
               type="button"
-              size="icon-lg"
               aria-label={t("back")}
               onClick={() => setStep(1)}
-              className="rounded-full"
+              className="size-8.75 rounded-full"
             >
-              <ArrowLeft aria-hidden className="rtl:rotate-180" />
+              <ArrowLeft aria-hidden className="size-5 rtl:rotate-180" />
             </Button>
-            <h3 className="text-primary-saturated text-2xl">
+            <h3 className="text-primary-saturated text-2xl leading-none font-medium">
               {t("stepLocation")}
             </h3>
           </div>
@@ -253,7 +252,7 @@ export function AddressForm({ address, onDone }: AddressFormProps) {
             <iframe
               title={t("stepLocation")}
               src={getMapUrl(latitude, longitude)}
-              className="h-72 w-full border-0"
+              className="h-87.25 w-full border-0"
               loading="lazy"
             />
             <Button
@@ -261,9 +260,9 @@ export function AddressForm({ address, onDone }: AddressFormProps) {
               variant="outline"
               disabled={isLocating}
               onClick={findMyLocation}
-              className="border-primary text-primary-saturated bg-plain absolute end-3 top-3 rounded-full"
+              className="border-primary-saturated text-primary-saturated bg-plain absolute end-4 top-4 h-auto gap-2.5 rounded-xl px-3.5 py-2.5 font-semibold"
             >
-              <LocateFixed aria-hidden />
+              <MapPinHouse aria-hidden className="size-5" />
               {t("findMyLocation")}
             </Button>
           </div>
@@ -276,9 +275,8 @@ export function AddressForm({ address, onDone }: AddressFormProps) {
 
           <Button
             type="submit"
-            size="lg"
             disabled={isSaving}
-            className="mt-4 w-full"
+            className={FORM_BUTTON_CLASS_NAME}
           >
             {isEditing ? t("updateSubmit") : t("addSubmit")}
           </Button>
