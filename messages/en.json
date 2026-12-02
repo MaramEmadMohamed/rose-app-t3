@@ -110,6 +110,40 @@
     "passwordRequired": "Password is required",
     "invalidCredentials": "Invalid username or password"
   },
+  "Register": {
+    "title": "Create your account",
+    "subtitle": "Join Rose to discover thoughtful gifts and fresh flowers.",
+    "firstName": "First name",
+    "lastName": "Last name",
+    "email": "Email",
+    "emailPlaceholder": "user@example.com",
+    "phone": "Phone",
+    "phonePlaceholder": "Enter your phone number",
+    "countryLabel": "Select country",
+    "searchCountry": "Search country",
+    "noCountry": "No country found",
+    "password": "Password",
+    "passwordPlaceholder": "********",
+    "showPassword": "Show password",
+    "hidePassword": "Hide password",
+    "confirmPassword": "Confirm password",
+    "submit": "Create account",
+    "submitting": "Creating account...",
+    "haveAccount": "Already have an account?",
+    "login": "Log in",
+    "firstNameRequired": "First name is required",
+    "lastNameRequired": "Last name is required",
+    "emailRequired": "Email is required",
+    "emailInvalid": "Enter a valid email address",
+    "phoneRequired": "Phone number is required",
+    "phoneInvalid": "Enter a valid phone number",
+    "passwordRequired": "Password is required",
+    "passwordTooShort": "Password must be at least 8 characters",
+    "confirmPasswordRequired": "Please confirm your password",
+    "passwordsDoNotMatch": "Passwords do not match",
+    "success": "Your account has been created successfully.",
+    "serverError": "We couldn't create your account. Please try again."
+  },
   "ForgotPassword": {
     "title": "Forgot Password?",
     "subtitle": "Worry not, we'll send you instructions to help you reset it.",
@@ -151,6 +185,20 @@
     "success": "Your password has been successfully reset.",
     "serverError": "Something went wrong. Please try again.",
     "invalidLink": "This reset link is invalid or has expired."
+  },
+  "Checkout": {
+  "stepperLabel": "Checkout progress",
+  "steps": {
+    "shipping": "Shipping Address",
+    "payment": "Payment Method"
+  },
+  "shipping": {
+    "title": "Shipping Address",
+    "empty": "No saved addresses yet. Add a new one to continue.",
+    "or": "OR",
+    "addNew": "Add a New Address",
+    "next": "Next",
+    "loadError": "We couldn't load your addresses. Please try again."
   },
   "Addresses": {
     "title": "My Addresses",
@@ -194,5 +242,18 @@
     "searchCountry": "Search country",
     "noCountry": "No country found",
     "locationError": "We couldn't get your location. Please allow location access and try again."
+  },
+  "payment": {
+  "title": "Payment Method",
+  "back": "Back",
+  "checkout": "Checkout",
+  "cash": {
+    "title": "Cash on Delivery",
+    "description": "You'll pay in cash when your order is delivered."
+  },
+  "card": {
+    "title": "Credit Card",
+    "description": "You'll be securely redirected to Stripe to complete your payment."
   }
 }
+}}
