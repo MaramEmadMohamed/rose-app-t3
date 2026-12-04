@@ -1,11 +1,10 @@
-
 "use client";
 
 import { useState } from "react";
 
 import type { OrderProductUI } from "../types/order-ui";
 import { OrderItem } from "./order-item";
-
+import { ChevronUp, ChevronDown } from "lucide-react";
 interface OrderItemsProps {
   items: OrderProductUI[];
 }
@@ -18,14 +17,14 @@ export function OrderItems({ items }: OrderItemsProps) {
 
   if (items.length === 0) {
     return (
-      <p className="rounded-md bg-muted/30 p-4 text-sm text-muted-foreground">
+      <p className="rounded-md bg-[#f6f6f6] px-3 py-4 text-xs font-medium text-[#333]">
         No products found in this order.
       </p>
     );
   }
 
   return (
-    <div className="rounded-lg bg-muted/20 p-3">
+    <div className="rounded-md bg-[#f6f6f6] p-2">
       <div className="grid grid-cols-1 gap-2 sm:grid-cols-2">
         {visibleItems.map((item) => (
           <OrderItem key={item.id} item={item} />
@@ -36,13 +35,10 @@ export function OrderItems({ items }: OrderItemsProps) {
         <button
           type="button"
           onClick={() => setShowAll((current) => !current)}
-          className="mx-auto mt-3 flex items-center gap-1 text-xs font-medium text-primary"
+          className="mx-auto mt-2 flex items-center justify-center gap-1 cursor-pointer text-base  font-semibold text-[#ad252c] hover:underline"
         >
-          {showAll ? "Show Less" : "Show All"}
-
-          <span aria-hidden="true">
-            {showAll ? "⌃" : "⌄"}
-          </span>
+          <p>{showAll ? "Show Less" : "Show All"}   </p>     
+          <span aria-hidden="true">{showAll ? <ChevronUp  className="size-6"/> : <ChevronDown  className="size-6"/>}</span> 
         </button>
       )}
     </div>
