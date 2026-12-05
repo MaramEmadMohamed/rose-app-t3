@@ -187,18 +187,33 @@
     "invalidLink": "This reset link is invalid or has expired."
   },
   "Checkout": {
-  "stepperLabel": "Checkout progress",
-  "steps": {
-    "shipping": "Shipping Address",
-    "payment": "Payment Method"
-  },
-  "shipping": {
-    "title": "Shipping Address",
-    "empty": "No saved addresses yet. Add a new one to continue.",
-    "or": "OR",
-    "addNew": "Add a New Address",
-    "next": "Next",
-    "loadError": "We couldn't load your addresses. Please try again."
+    "stepperLabel": "Checkout progress",
+    "steps": {
+      "shipping": "Shipping Address",
+      "payment": "Payment Method"
+    },
+    "shipping": {
+      "title": "Shipping Address",
+      "empty": "No saved addresses yet. Add a new one to continue.",
+      "or": "OR",
+      "addNew": "Add a New Address",
+      "next": "Next",
+      "loading": "Loading your addresses...",
+      "loadError": "We couldn't load your addresses. Please try again."
+    },
+    "payment": {
+      "title": "Payment Method",
+      "back": "Back",
+      "checkout": "Checkout",
+      "cash": {
+        "title": "Cash on Delivery",
+        "description": "You'll pay in cash when your order is delivered."
+      },
+      "card": {
+        "title": "Credit Card",
+        "description": "You'll be securely redirected to Stripe to complete your payment."
+      }
+    }
   },
   "Addresses": {
     "title": "My Addresses",
@@ -242,18 +257,5 @@
     "searchCountry": "Search country",
     "noCountry": "No country found",
     "locationError": "We couldn't get your location. Please allow location access and try again."
-  },
-  "payment": {
-  "title": "Payment Method",
-  "back": "Back",
-  "checkout": "Checkout",
-  "cash": {
-    "title": "Cash on Delivery",
-    "description": "You'll pay in cash when your order is delivered."
-  },
-  "card": {
-    "title": "Credit Card",
-    "description": "You'll be securely redirected to Stripe to complete your payment."
   }
 }
-}}
