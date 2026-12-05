@@ -2,9 +2,9 @@
 
 import { Phone } from "lucide-react";
 
+import type { Address } from "@/lib/api/addresses";
 import { cn } from "@/lib/utils";
 
-import type { Address } from "@/lib/api/addresses";
 type AddressCardProps = {
   address: Address;
   isSelected: boolean;
@@ -22,7 +22,7 @@ export function AddressCard({
       onClick={() => onSelect(address.id)}
       aria-pressed={isSelected}
       className={cn(
-        "flex w-full flex-col gap-1.5 rounded-lg border px-4 py-3 text-start transition-colors outline-none",
+        "flex w-full flex-col gap-2 rounded-lg border px-4 py-3 text-start transition-colors outline-none",
         "focus-visible:ring-ring/50 focus-visible:ring-3",
         isSelected
           ? "border-primary bg-primary text-primary-foreground"
@@ -30,28 +30,34 @@ export function AddressCard({
       )}
     >
       <div className="flex items-center justify-between gap-3">
-        <span className="text-base font-semibold capitalize">
+        <span className="text-2xl font-semibold capitalize">
           {address.city}
         </span>
 
-        <span className="flex items-center gap-2 text-sm" dir="ltr">
+        {address.phone && (
           <span
-            className={cn(
-              "flex size-6 items-center justify-center rounded-full",
-              isSelected
-                ? "bg-primary-foreground text-primary"
-                : "bg-primary text-primary-foreground",
-            )}
+            className="flex items-center gap-2 text-lg font-medium"
+            dir="ltr"
           >
-            <Phone className="size-3.5" />
+            <span
+              className={cn(
+                "flex size-8.25 items-center justify-center rounded-full",
+                isSelected
+                  ? "bg-primary-foreground text-primary"
+                  : "bg-primary text-primary-foreground",
+              )}
+            >
+              <Phone aria-hidden className="size-5" />
+            </span>
+            {address.phone}
           </span>
-          {address.phone}
-        </span>
+        )}
       </div>
 
       <span
+        dir="auto"
         className={cn(
-          "w-fit rounded-full px-2.5 py-0.5 text-xs",
+          "w-fit rounded-full px-3 py-1 text-base leading-none font-medium",
           isSelected
             ? "bg-black/70 text-white"
             : "bg-muted text-muted-foreground",
