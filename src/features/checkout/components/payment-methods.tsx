@@ -2,28 +2,29 @@
 
 import { ArrowRight, Banknote, CreditCard } from "lucide-react";
 import { useTranslations } from "next-intl";
-
 import { Button } from "@/components/ui/button";
 import { useRouter } from "@/i18n/navigation";
 import { cn } from "@/lib/utils";
 
 import { useCheckout } from "../checkout-context";
 import type { PaymentMethod } from "../types";
-
-const METHODS: { value: PaymentMethod; icon: typeof Banknote; key: string }[] = [
-  { value: "CASH_ON_DELIVERY", icon: Banknote, key: "cash" },
-  { value: "CREDIT_CARD", icon: CreditCard, key: "card" },
-];
+import { useRequireAddress } from "../hooks/use-require-address";
+const METHODS: { value: PaymentMethod; icon: typeof Banknote; key: string }[] =
+  [
+    { value: "CASH_ON_DELIVERY", icon: Banknote, key: "cash" },
+    { value: "CREDIT_CARD", icon: CreditCard, key: "card" },
+  ];
 
 export function PaymentMethods() {
   const t = useTranslations("Checkout.payment");
   const router = useRouter();
+  const addressId = useRequireAddress();
   const { paymentMethod, setPaymentMethod } = useCheckout();
 
   function handleCheckout() {
     if (!paymentMethod) return;
   }
-
+  if (!addressId) return null;
   return (
     <section className="flex flex-col gap-4">
       <div className="flex items-center gap-4">
@@ -61,7 +62,7 @@ export function PaymentMethods() {
               >
                 {t(`${key}.title`)}
               </span>
-              <span className="text-xs text-muted-foreground">
+              <span className="text-muted-foreground text-xs">
                 {t(`${key}.description`)}
               </span>
             </button>
