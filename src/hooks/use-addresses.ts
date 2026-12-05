@@ -3,6 +3,7 @@ import { useTranslations } from "next-intl";
 import { toast } from "sonner";
 
 import {
+  type Address,
   createAddress,
   deleteAddressById,
   getAddresses,
@@ -12,32 +13,31 @@ import { isAuthenticated } from "@/lib/auth/access-token";
 
 type AddressSuccessKey = "addSuccess" | "updateSuccess" | "deleteSuccess";
 
+const ADDRESSES_STALE_TIME = 60_000;
+
 export const addressKeys = {
   all: ["addresses"] as const,
   list: () => [...addressKeys.all, "list"] as const,
 };
 
-export function useAddresses() {
+export function useAddresses(initialData?: Address[]) {
   return useQuery({
     queryKey: addressKeys.list(),
     queryFn: getAddresses,
     enabled: isAuthenticated(),
+    initialData,
+    staleTime: ADDRESSES_STALE_TIME,
   });
 }
 
-// Every address change refreshes the list and shows the same kind of toast,
-// so the three mutations share this setup.
 function useAddressMutation<TVariables>(
   mutationFn: (variables: TVariables) => Promise<unknown>,
   successKey: AddressSuccessKey,
 ) {
-  // Translation
   const t = useTranslations("Addresses");
 
-  // Context
   const queryClient = useQueryClient();
 
-  // Mutation
   return useMutation({
     mutationFn,
     onSuccess: () => {

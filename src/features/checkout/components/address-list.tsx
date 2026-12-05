@@ -8,19 +8,27 @@ import { AddNewAddressButton } from "@/components/addresses/add-new-address-butt
 import { Button } from "@/components/ui/button";
 import { useAddresses } from "@/hooks/use-addresses";
 import { useRouter } from "@/i18n/navigation";
+import type { Address } from "@/lib/api/addresses";
 
 import { useCheckout } from "../checkout-context";
 import { AddressCard } from "./address-card";
 
-export function AddressList() {
+type AddressListProps = {
+  initialAddresses?: Address[];
+};
+
+export function AddressList({ initialAddresses }: AddressListProps) {
   const t = useTranslations("Checkout.shipping");
   const router = useRouter();
   const { addressId, setAddressId } = useCheckout();
-  const { data: addresses = [], isLoading, isError } = useAddresses();
+  const {
+    data: addresses = [],
+    isLoading,
+    isError,
+  } = useAddresses(initialAddresses);
 
   const [pickedId, setPickedId] = useState<string | null>(addressId);
 
-  // لو اليوزر لسه ما اختارش، الـ primary هو الافتراضي
   const selectedId =
     pickedId && addresses.some((a) => a.id === pickedId)
       ? pickedId
@@ -36,13 +44,13 @@ export function AddressList() {
     <section className="flex flex-col gap-4">
       <h2 className="text-2xl font-semibold">{t("title")}</h2>
 
-      <div className="flex flex-col gap-3">
+      <div className="flex max-h-80 flex-col gap-3 overflow-y-auto pe-1">
         {isLoading ? (
-          <p className="text-sm text-muted-foreground">{t("loading")}</p>
+          <p className="text-muted-foreground text-sm">{t("loading")}</p>
         ) : isError ? (
           <p className="text-destructive">{t("loadError")}</p>
         ) : addresses.length === 0 ? (
-          <p className="text-sm text-muted-foreground">{t("empty")}</p>
+          <p className="text-muted-foreground text-sm">{t("empty")}</p>
         ) : (
           addresses.map((address) => (
             <AddressCard
@@ -55,10 +63,10 @@ export function AddressList() {
         )}
       </div>
 
-      <div className="flex items-center gap-3 text-sm text-muted-foreground">
-        <span className="h-px flex-1 bg-border" />
+      <div className="text-muted-foreground flex items-center gap-3 text-sm">
+        <span className="bg-border h-px flex-1" />
         {t("or")}
-        <span className="h-px flex-1 bg-border" />
+        <span className="bg-border h-px flex-1" />
       </div>
 
       <AddNewAddressButton />

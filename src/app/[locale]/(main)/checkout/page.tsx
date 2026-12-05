@@ -1,24 +1,27 @@
-import { getTranslations } from "next-intl/server";
-
 import { getAddresses } from "@/features/checkout/api/get-addresses";
 import { AddressList } from "@/features/checkout/components/address-list";
-import type { Address } from "@/features/checkout/types";
+import { getServerAccessToken } from "@/features/checkout/lib/get-server-access-token";
+import { redirect } from "@/i18n/navigation";
+import type { Address } from "@/lib/api/addresses";
 
-export default async function CheckoutPage() {
-  const t = await getTranslations("Checkout.shipping");
+type CheckoutPageProps = {
+  params: Promise<{ locale: string }>;
+};
 
-  let addresses: Address[] = [];
-  let hasError = false;
-
+async function loadAddresses(token: string): Promise<Address[] | undefined> {
   try {
-    addresses = await getAddresses();
+    return await getAddresses(token);
   } catch {
-    hasError = true;
+    return undefined;
   }
+}
 
-  if (hasError) {
-    return <p className="text-destructive">{t("loadError")}</p>;
-  }
+export default async function CheckoutPage({ params }: CheckoutPageProps) {
+  const { locale } = await params;
 
-  return <AddressList />;
+  const token = await getServerAccessToken();
+  if (!token) return redirect({ href: "/login", locale });
+  const addresses = await loadAddresses(token);
+
+  return <AddressList initialAddresses={addresses} />;
 }
