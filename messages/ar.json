@@ -10,12 +10,10 @@
       "ar": "العربية"
     }
   },
-
   "HomePage": {
     "title": "أهلاً بك في تطبيق روز",
     "description": "مشروع الواجهة الأمامية الحديث الخاص بك."
   },
-
   "Navigation": {
     "home": "الرئيسية",
     "products": "المنتجات",
@@ -27,7 +25,6 @@
     "privacyPolicy": "سياسة الخصوصية",
     "faqs": "الأسئلة الشائعة"
   },
-
   "Header": {
     "logoAlt": "الصفحة الرئيسية لروز",
     "searchLabel": "ابحث عن المنتجات",
@@ -46,7 +43,6 @@
     "switchLanguage": "English",
     "mainNavigation": "التنقل الرئيسي"
   },
-
   "Notifications": {
     "bellLabel": "الإشعارات",
     "bellLabelWithCount": "الإشعارات، {count} غير مقروءة",
@@ -62,7 +58,6 @@
     "loadError": "تعذّر تحميل الإشعارات.",
     "actionError": "حدث خطأ ما، حاول مرة أخرى."
   },
-
   "Push": {
     "title": "إشعارات المتصفح",
     "statusDisabled": "تابع آخر تحديثات طلباتك، حتى عندما يكون موقع روز مغلقًا.",
@@ -76,7 +71,6 @@
     "deniedToast": "الإشعارات محظورة. يمكنك السماح بها من إعدادات المتصفح.",
     "errorToast": "تعذّر تحديث إشعارات المتصفح. حاول مرة أخرى."
   },
-
   "Footer": {
     "logoAlt": "روز",
     "brandName": "تطبيق روز للتسوق الإلكتروني",
@@ -109,40 +103,6 @@
     "usernameRequired": "اسم المستخدم مطلوب",
     "passwordRequired": "كلمة المرور مطلوبة",
     "invalidCredentials": "اسم المستخدم أو كلمة المرور غير صحيحة"
-  },
-  "Register": {
-    "title": "أنشئ حسابك",
-    "subtitle": "انضم إلى روز لاكتشاف الهدايا المميزة والزهور الطازجة.",
-    "firstName": "الاسم الأول",
-    "lastName": "اسم العائلة",
-    "email": "البريد الإلكتروني",
-    "emailPlaceholder": "user@example.com",
-    "phone": "رقم الهاتف",
-    "phonePlaceholder": "أدخل رقم هاتفك",
-    "countryLabel": "اختر الدولة",
-    "searchCountry": "ابحث عن دولة",
-    "noCountry": "لا توجد دولة بهذا الاسم",
-    "password": "كلمة المرور",
-    "passwordPlaceholder": "********",
-    "showPassword": "إظهار كلمة المرور",
-    "hidePassword": "إخفاء كلمة المرور",
-    "confirmPassword": "تأكيد كلمة المرور",
-    "submit": "إنشاء حساب",
-    "submitting": "جارٍ إنشاء الحساب...",
-    "haveAccount": "لديك حساب بالفعل؟",
-    "login": "تسجيل الدخول",
-    "firstNameRequired": "الاسم الأول مطلوب",
-    "lastNameRequired": "اسم العائلة مطلوب",
-    "emailRequired": "البريد الإلكتروني مطلوب",
-    "emailInvalid": "أدخل بريدًا إلكترونيًا صحيحًا",
-    "phoneRequired": "رقم الهاتف مطلوب",
-    "phoneInvalid": "أدخل رقم هاتف صحيحًا",
-    "passwordRequired": "كلمة المرور مطلوبة",
-    "passwordTooShort": "يجب ألا تقل كلمة المرور عن 8 أحرف",
-    "confirmPasswordRequired": "يرجى تأكيد كلمة المرور",
-    "passwordsDoNotMatch": "كلمتا المرور غير متطابقتين",
-    "success": "تم إنشاء حسابك بنجاح.",
-    "serverError": "تعذّر إنشاء حسابك. يرجى المحاولة مرة أخرى."
   },
   "ForgotPassword": {
     "title": "نسيت كلمة المرور؟",

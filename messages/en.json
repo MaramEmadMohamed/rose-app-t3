@@ -10,12 +10,10 @@
       "ar": "Arabic"
     }
   },
-
   "HomePage": {
     "title": "Welcome to Rose App",
     "description": "Discover our beautiful collection of fresh roses."
   },
-
   "Navigation": {
     "home": "Home",
     "products": "Products",
@@ -27,7 +25,6 @@
     "privacyPolicy": "Privacy Policy",
     "faqs": "FAQs"
   },
-
   "Header": {
     "logoAlt": "Rose home",
     "searchLabel": "Search products",
@@ -46,7 +43,6 @@
     "switchLanguage": "العربية",
     "mainNavigation": "Main navigation"
   },
-
   "Notifications": {
     "bellLabel": "Notifications",
     "bellLabelWithCount": "Notifications, {count} unread",
@@ -62,7 +58,6 @@
     "loadError": "We couldn't load your notifications.",
     "actionError": "Something went wrong. Please try again."
   },
-
   "Push": {
     "title": "Push notifications",
     "statusDisabled": "Get updates about your orders, even when Rose is closed.",
@@ -76,7 +71,6 @@
     "deniedToast": "Notifications are blocked. You can allow them from your browser settings.",
     "errorToast": "We couldn't update push notifications. Please try again."
   },
-
   "Footer": {
     "logoAlt": "Rose",
     "brandName": "Rose E-Commerce App",
@@ -110,40 +104,6 @@
     "passwordRequired": "Password is required",
     "invalidCredentials": "Invalid username or password"
   },
-  "Register": {
-    "title": "Create your account",
-    "subtitle": "Join Rose to discover thoughtful gifts and fresh flowers.",
-    "firstName": "First name",
-    "lastName": "Last name",
-    "email": "Email",
-    "emailPlaceholder": "user@example.com",
-    "phone": "Phone",
-    "phonePlaceholder": "Enter your phone number",
-    "countryLabel": "Select country",
-    "searchCountry": "Search country",
-    "noCountry": "No country found",
-    "password": "Password",
-    "passwordPlaceholder": "********",
-    "showPassword": "Show password",
-    "hidePassword": "Hide password",
-    "confirmPassword": "Confirm password",
-    "submit": "Create account",
-    "submitting": "Creating account...",
-    "haveAccount": "Already have an account?",
-    "login": "Log in",
-    "firstNameRequired": "First name is required",
-    "lastNameRequired": "Last name is required",
-    "emailRequired": "Email is required",
-    "emailInvalid": "Enter a valid email address",
-    "phoneRequired": "Phone number is required",
-    "phoneInvalid": "Enter a valid phone number",
-    "passwordRequired": "Password is required",
-    "passwordTooShort": "Password must be at least 8 characters",
-    "confirmPasswordRequired": "Please confirm your password",
-    "passwordsDoNotMatch": "Passwords do not match",
-    "success": "Your account has been created successfully.",
-    "serverError": "We couldn't create your account. Please try again."
-  },
   "ForgotPassword": {
     "title": "Forgot Password?",
     "subtitle": "Worry not, we'll send you instructions to help you reset it.",
@@ -161,7 +121,6 @@
     "sentTo": "We have sent a password reset link to:",
     "editEmail": "Edit email",
     "sentInfo": "If an account exists for this email address, we've sent password reset instructions.",
-
     "sentSpam": "If you don't see the email within a few minutes, check your spam or junk folder.",
     "needHelp": "Need help?",
     "contactUs": "Contact us"
