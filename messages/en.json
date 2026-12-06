@@ -193,6 +193,6 @@
     "countryLabel": "Country",
     "searchCountry": "Search country",
     "noCountry": "No country found",
-    "locationError": "We couldn't get your location. Please allow location access and try again."
+    "locationError": "We couldn't find your location. Please try again, or move the pin yourself."
   }
 }

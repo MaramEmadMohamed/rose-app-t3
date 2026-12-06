@@ -1,57 +1,39 @@
-import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
-import { useTranslations } from "next-intl";
-import { toast } from "sonner";
+import { useQuery } from "@tanstack/react-query";
 
+import { ApiError } from "@/lib/api/api-client";
 import {
-  createAddress,
-  deleteAddressById,
-  getAddresses,
-  updateAddress,
+  ADDRESSES_PATH,
+  type Address,
+  type AddressesResponse,
 } from "@/lib/api/addresses";
-import { isAuthenticated } from "@/lib/auth/access-token";
 
-type AddressSuccessKey = "addSuccess" | "updateSuccess" | "deleteSuccess";
+const ADDRESSES_STALE_TIME = 60_000;
 
 export const addressKeys = {
   all: ["addresses"] as const,
   list: () => [...addressKeys.all, "list"] as const,
 };
 
-export function useAddresses() {
+// A relative URL, so this calls our own route (app/api/addresses), not the
+// backend. The route adds the login token on the server.
+async function fetchAddresses(): Promise<Address[]> {
+  const response = await fetch(ADDRESSES_PATH);
+
+  if (!response.ok) {
+    throw new ApiError("Failed to load addresses", response.status);
+  }
+
+  const body: AddressesResponse = await response.json();
+  return body.payload.data;
+}
+
+// A page that already read the list on the server can pass it in as
+// initialData, so the list shows without a second request.
+export function useAddresses(initialData?: Address[]) {
   return useQuery({
     queryKey: addressKeys.list(),
-    queryFn: getAddresses,
-    enabled: isAuthenticated(),
+    queryFn: fetchAddresses,
+    initialData,
+    staleTime: ADDRESSES_STALE_TIME,
   });
-}
-
-// Every address change refreshes the list and shows the same kind of toast,
-// so the three mutations share this setup.
-function useAddressMutation<TVariables>(
-  mutationFn: (variables: TVariables) => Promise<unknown>,
-  successKey: AddressSuccessKey,
-) {
-  // Translation
-  const t = useTranslations("Addresses");
-
-  // Context
-  const queryClient = useQueryClient();
-
-  // Mutation
-  return useMutation({
-    mutationFn,
-    onSuccess: () => {
-      queryClient.invalidateQueries({ queryKey: addressKeys.all });
-      toast.success(t(successKey));
-    },
-    onError: () => toast.error(t("actionError")),
-  });
-}
-
-export function useAddressActions() {
-  const addAddress = useAddressMutation(createAddress, "addSuccess");
-  const editAddress = useAddressMutation(updateAddress, "updateSuccess");
-  const deleteAddress = useAddressMutation(deleteAddressById, "deleteSuccess");
-
-  return { addAddress, editAddress, deleteAddress };
 }

@@ -2,6 +2,7 @@
 
 import { Trash, Trash2 } from "lucide-react";
 import { useTranslations } from "next-intl";
+import { useState } from "react";
 
 import { Button } from "@/components/ui/button";
 import {
@@ -11,7 +12,7 @@ import {
   DialogTitle,
   DialogTrigger,
 } from "@/components/ui/dialog";
-import { useAddressActions } from "@/hooks/use-addresses";
+import { useDeleteAddress } from "@/hooks/use-delete-address";
 
 type DeleteAddressDialogProps = {
   addressId: string;
@@ -21,11 +22,19 @@ export function DeleteAddressDialog({ addressId }: DeleteAddressDialogProps) {
   // Translation
   const t = useTranslations("Addresses");
 
+  // State
+  const [isOpen, setIsOpen] = useState(false);
+
   // Mutation
-  const { deleteAddress } = useAddressActions();
+  const deleteAddress = useDeleteAddress();
+
+  // Functions
+  function confirmDelete() {
+    deleteAddress.mutate(addressId, { onSuccess: () => setIsOpen(false) });
+  }
 
   return (
-    <Dialog>
+    <Dialog open={isOpen} onOpenChange={setIsOpen}>
       <DialogTrigger
         render={
           <Button
@@ -65,7 +74,7 @@ export function DeleteAddressDialog({ addressId }: DeleteAddressDialogProps) {
           <Button
             type="button"
             disabled={deleteAddress.isPending}
-            onClick={() => deleteAddress.mutate(addressId)}
+            onClick={confirmDelete}
             className="bg-danger text-inverse hover:bg-danger-saturated h-11 rounded-xl text-base"
           >
             {t("confirm")}

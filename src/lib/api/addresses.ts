@@ -1,5 +1,3 @@
-import { requestApi } from "./api-client";
-
 export type Address = {
   id: string;
   userId: string;
@@ -18,55 +16,27 @@ export type AddressInput = {
   title: string;
   city: string;
   street: string;
-  phone?: string;
+  phone: string;
+  latitude: number;
+  longitude: number;
   isPrimary?: boolean;
-  latitude?: number;
-  longitude?: number;
 };
 
 export type UpdateAddressVariables = {
   id: string;
-  input: Partial<AddressInput>;
+  input: AddressInput;
 };
 
-// TODO: confirm the payload shape with a real account. The API docs say
-// list endpoints return { data, metadata } inside the payload.
-type AddressesResponse = {
+export type AddressesResponse = {
   payload: {
     data: Address[];
   };
 };
 
-type AddressResponse = {
-  payload: Address;
-};
+// The same path on both sides: the browser calls our route at /api/addresses,
+// and the route calls the backend at /api/addresses.
+export const ADDRESSES_PATH = "/api/addresses";
 
-const ADDRESSES_PATH = "/api/addresses";
-
-export async function getAddresses() {
-  const response = await requestApi<AddressesResponse>(ADDRESSES_PATH);
-  return response.payload.data;
-}
-
-export async function createAddress(input: AddressInput) {
-  const response = await requestApi<AddressResponse>(ADDRESSES_PATH, {
-    method: "POST",
-    body: JSON.stringify(input),
-  });
-  return response.payload;
-}
-
-export async function updateAddress({ id, input }: UpdateAddressVariables) {
-  const response = await requestApi<AddressResponse>(
-    `${ADDRESSES_PATH}/${id}`,
-    {
-      method: "PATCH",
-      body: JSON.stringify(input),
-    },
-  );
-  return response.payload;
-}
-
-export async function deleteAddressById(id: string) {
-  await requestApi<unknown>(`${ADDRESSES_PATH}/${id}`, { method: "DELETE" });
+export function getAddressPath(id: string) {
+  return `${ADDRESSES_PATH}/${encodeURIComponent(id)}`;
 }

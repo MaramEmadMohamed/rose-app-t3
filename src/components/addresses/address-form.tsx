@@ -1,11 +1,15 @@
 "use client";
 
 import { zodResolver } from "@hookform/resolvers/zod";
-import { ArrowLeft, MapPinHouse } from "lucide-react";
+import { ArrowLeft } from "lucide-react";
 import { useTranslations } from "next-intl";
 import { useState } from "react";
 import { Controller, useForm, useWatch } from "react-hook-form";
 
+import {
+  AddressMap,
+  type MapLocation,
+} from "@/components/addresses/address-map";
 import { AddressSteps } from "@/components/addresses/address-steps";
 import { FORM_BUTTON_CLASS_NAME } from "@/components/addresses/address-styles";
 import { Button } from "@/components/ui/button";
@@ -14,8 +18,10 @@ import { Field } from "@/components/ui/field";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Textarea } from "@/components/ui/textarea";
-import { useAddressActions } from "@/hooks/use-addresses";
-import type { Address, AddressInput } from "@/lib/api/addresses";
+import { useAddAddress } from "@/hooks/use-add-address";
+import { useAddresses } from "@/hooks/use-addresses";
+import { useUpdateAddress } from "@/hooks/use-update-address";
+import type { Address } from "@/lib/api/addresses";
 import {
   addressSchema,
   type AddressValues,
@@ -35,20 +41,8 @@ type AddressFormProps = {
 
 const DETAILS_FIELDS = ["title", "city", "street", "phone"] as const;
 
-// Cairo, used until the user shares a location or picks a saved one.
-const DEFAULT_LOCATION = { latitude: 30.0444, longitude: 31.2357 };
-const MAP_SPAN = 0.01;
-
-function getMapUrl(latitude: number, longitude: number) {
-  const box = [
-    longitude - MAP_SPAN,
-    latitude - MAP_SPAN,
-    longitude + MAP_SPAN,
-    latitude + MAP_SPAN,
-  ].join(",");
-
-  return `https://www.openstreetmap.org/export/embed.html?bbox=${box}&layer=mapnik&marker=${latitude},${longitude}`;
-}
+// Cairo, where the pin starts when the address has no saved location yet.
+const DEFAULT_LOCATION: MapLocation = { latitude: 30.0444, longitude: 31.2357 };
 
 export function AddressForm({ address, onDone }: AddressFormProps) {
   // Translation
@@ -56,11 +50,13 @@ export function AddressForm({ address, onDone }: AddressFormProps) {
 
   // State
   const [step, setStep] = useState<1 | 2>(1);
-  const [isLocating, setIsLocating] = useState(false);
-  const [locationFailed, setLocationFailed] = useState(false);
+
+  // Query
+  const { data: savedAddresses } = useAddresses();
 
   // Mutation
-  const { addAddress, editAddress } = useAddressActions();
+  const addAddress = useAddAddress();
+  const editAddress = useUpdateAddress();
 
   // Form
   const {
@@ -77,19 +73,19 @@ export function AddressForm({ address, onDone }: AddressFormProps) {
       city: address?.city ?? "",
       street: address?.street ?? "",
       phone: address?.phone ?? "",
-      latitude: address?.latitude ?? undefined,
-      longitude: address?.longitude ?? undefined,
+      // The pin's start position is a form value too, so the location the
+      // user sees on the map is the one that gets saved.
+      latitude: address?.latitude ?? DEFAULT_LOCATION.latitude,
+      longitude: address?.longitude ?? DEFAULT_LOCATION.longitude,
     },
   });
 
-  const watchedLatitude = useWatch({ control, name: "latitude" });
-  const watchedLongitude = useWatch({ control, name: "longitude" });
+  const latitude = useWatch({ control, name: "latitude" });
+  const longitude = useWatch({ control, name: "longitude" });
 
   // Variables
   const isEditing = Boolean(address);
   const isSaving = addAddress.isPending || editAddress.isPending;
-  const latitude = watchedLatitude ?? DEFAULT_LOCATION.latitude;
-  const longitude = watchedLongitude ?? DEFAULT_LOCATION.longitude;
 
   // Functions
   function getErrorMessage(field: (typeof DETAILS_FIELDS)[number]) {
@@ -102,32 +98,25 @@ export function AddressForm({ address, onDone }: AddressFormProps) {
     if (isValid) setStep(2);
   }
 
-  function findMyLocation() {
-    setIsLocating(true);
-    setLocationFailed(false);
-
-    navigator.geolocation.getCurrentPosition(
-      ({ coords }) => {
-        setValue("latitude", coords.latitude);
-        setValue("longitude", coords.longitude);
-        setIsLocating(false);
-      },
-      () => {
-        setLocationFailed(true);
-        setIsLocating(false);
-      },
-    );
+  function changeLocation(location: MapLocation) {
+    setValue("latitude", location.latitude);
+    setValue("longitude", location.longitude);
   }
 
   function onSubmit(values: AddressValues) {
-    const input: AddressInput = { ...values };
-
     if (address) {
-      editAddress.mutate({ id: address.id, input }, { onSuccess: onDone });
+      editAddress.mutate(
+        { id: address.id, input: values },
+        { onSuccess: onDone },
+      );
       return;
     }
 
-    addAddress.mutate(input, { onSuccess: onDone });
+    // The user's first address becomes the primary one.
+    addAddress.mutate(
+      { ...values, isPrimary: savedAddresses?.length === 0 },
+      { onSuccess: onDone },
+    );
   }
 
   function renderError(field: (typeof DETAILS_FIELDS)[number]) {
@@ -248,30 +237,10 @@ export function AddressForm({ address, onDone }: AddressFormProps) {
             </h3>
           </div>
 
-          <div className="relative overflow-hidden rounded-lg">
-            <iframe
-              title={t("stepLocation")}
-              src={getMapUrl(latitude, longitude)}
-              className="h-87.25 w-full border-0"
-              loading="lazy"
-            />
-            <Button
-              type="button"
-              variant="outline"
-              disabled={isLocating}
-              onClick={findMyLocation}
-              className="border-primary-saturated text-primary-saturated bg-plain absolute end-4 top-4 h-auto gap-2.5 rounded-xl px-3.5 py-2.5 font-semibold"
-            >
-              <MapPinHouse aria-hidden className="size-5" />
-              {t("findMyLocation")}
-            </Button>
-          </div>
-
-          {locationFailed && (
-            <p role="alert" className="text-danger text-sm">
-              {t("locationError")}
-            </p>
-          )}
+          <AddressMap
+            location={{ latitude, longitude }}
+            onLocationChange={changeLocation}
+          />
 
           <Button
             type="submit"

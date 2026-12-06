@@ -1,4 +1,6 @@
-import { isValidPhoneNumber } from "react-phone-number-input";
+// The core library, not react-phone-number-input: the server actions use this
+// schema too, and the React package can't load on the server.
+import { isValidPhoneNumber } from "libphonenumber-js";
 import { z } from "zod";
 
 // Messages are translation keys from the "Addresses" namespace.
@@ -11,8 +13,14 @@ export const addressSchema = z.object({
     .trim()
     .min(1, "phoneRequired")
     .refine((phone) => isValidPhoneNumber(phone), "phoneInvalid"),
-  latitude: z.number().optional(),
-  longitude: z.number().optional(),
+  latitude: z.number(),
+  longitude: z.number(),
 });
 
 export type AddressValues = z.infer<typeof addressSchema>;
+
+// What the add action accepts: the form fields, plus isPrimary, which the
+// form works out from the saved addresses.
+export const addressInputSchema = addressSchema.extend({
+  isPrimary: z.boolean().optional(),
+});
