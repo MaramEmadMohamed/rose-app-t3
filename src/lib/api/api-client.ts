@@ -1,5 +1,5 @@
 import { getAccessToken } from "@/lib/auth/access-token";
-import { API_BASE_URL } from "@/lib/constants/api";
+import { API_BASE_URL, HTTP_STATUS } from "@/lib/constants/api";
 
 export class ApiError extends Error {
   readonly status: number;
@@ -9,6 +9,11 @@ export class ApiError extends Error {
     this.name = "ApiError";
     this.status = status;
   }
+}
+
+// Our read routes answer 401 when nobody is logged in.
+export function isUnauthorizedError(error: unknown) {
+  return error instanceof ApiError && error.status === HTTP_STATUS.UNAUTHORIZED;
 }
 
 type ApiErrorBody = {

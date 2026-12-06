@@ -4,56 +4,74 @@ import { Heart } from "lucide-react";
 import { useTranslations } from "next-intl";
 import { toast } from "sonner";
 
-import { useWishlist, useWishlistActions } from "@/hooks/use-wishlist";
-import { isAuthenticated } from "@/lib/auth/access-token";
-import { FOCUS_RING_CLASS_NAME } from "@/lib/styles/focus-ring";
+import { Button } from "@/components/ui/button";
+import { useAddToWishlist } from "@/hooks/use-add-to-wishlist";
+import { useRemoveFromWishlist } from "@/hooks/use-remove-from-wishlist";
+import { useWishlist } from "@/hooks/use-wishlist";
+import { useRouter } from "@/i18n/navigation";
+import { isUnauthorizedError } from "@/lib/api/api-client";
 import { cn } from "@/lib/utils";
 
-// The heart on top of a product photo. Other tickets put it on their cards.
-// Fixed colors: the design keeps it the same in both themes.
-export function WishlistButton({ productId }: { productId: string }) {
+type WishlistButtonProps = {
+  productId: string;
+};
+
+// The heart on top of a product photo. The product card and the product page
+// put it on their photos.
+export function WishlistButton({ productId }: WishlistButtonProps) {
   // Translation
   const t = useTranslations("Wishlist");
 
-  // Query
-  const { data: items } = useWishlist();
+  // Navigation
+  const router = useRouter();
 
-  // Custom hooks
-  const { add, deleteItem } = useWishlistActions();
+  // Query
+  const { data: items, error } = useWishlist();
+
+  // Mutation
+  const addToWishlist = useAddToWishlist();
+  const removeFromWishlist = useRemoveFromWishlist();
 
   // Variables
   const savedItem = items?.find((item) => item.product.id === productId);
   const label = savedItem ? t("remove") : t("add");
+  const isSaving = addToWishlist.isPending || removeFromWishlist.isPending;
 
   // Functions
+  function showLoginPrompt() {
+    toast.info(t("loginRequired"), {
+      action: { label: t("login"), onClick: () => router.push("/login") },
+    });
+  }
+
   function toggleWishlist() {
-    // TODO: the meeting didn't say what a guest sees here. Ask the mentor.
-    if (!isAuthenticated()) {
-      toast.info(t("loginRequired"));
+    // The wishlist route answers 401 to guests, so they get the login prompt.
+    if (isUnauthorizedError(error)) {
+      showLoginPrompt();
       return;
     }
 
-    if (savedItem) deleteItem.mutate(savedItem.id);
-    else add.mutate(productId);
+    if (savedItem) removeFromWishlist.mutate(savedItem.id);
+    else addToWishlist.mutate(productId);
   }
 
   return (
-    <button
+    <Button
       type="button"
       onClick={toggleWishlist}
-      disabled={add.isPending || deleteItem.isPending}
+      disabled={isSaving}
       aria-label={label}
       aria-pressed={Boolean(savedItem)}
       className={cn(
-        "group flex h-7.5 min-w-7.5 items-center justify-center gap-1.5 rounded-full px-1.5 text-xs leading-none font-medium transition-colors disabled:opacity-60",
-        savedItem ? "bg-zinc-800 text-white" : "bg-white text-maroon-600",
-        FOCUS_RING_CLASS_NAME,
+        "group h-7.5 min-w-7.5 gap-1.5 rounded-full px-1.5 text-xs leading-none",
+        savedItem
+          ? "bg-inverse text-inverse hover:bg-inverse"
+          : "bg-plain text-primary-saturated hover:bg-plain",
       )}
     >
       <Heart
         aria-hidden="true"
-        size={18}
-        className={cn(savedItem && "fill-current")}
+        className={cn("size-4.5", savedItem && "fill-current")}
       />
       <span
         aria-hidden="true"
@@ -61,6 +79,6 @@ export function WishlistButton({ productId }: { productId: string }) {
       >
         {label}
       </span>
-    </button>
+    </Button>
   );
 }

@@ -1,49 +1,38 @@
-import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
-import { useTranslations } from "next-intl";
-import { toast } from "sonner";
+import { useQuery } from "@tanstack/react-query";
 
+import { ApiError } from "@/lib/api/api-client";
 import {
-  addToWishlist,
-  clearWishlist,
-  deleteWishlistItemById,
-  getWishlist,
+  toWishlistItems,
+  WISHLIST_PATH,
+  type WishlistItem,
+  type WishlistResponse,
 } from "@/lib/api/wishlist";
-import { isAuthenticated } from "@/lib/auth/access-token";
 
-const WISHLIST_QUERY_KEY = ["wishlist"];
+const WISHLIST_STALE_TIME = 60_000;
 
-export function useWishlist() {
+export const WISHLIST_QUERY_KEY = ["wishlist"];
+
+// A relative URL, so this calls our own route (app/api/wishlist), not the
+// backend. The route adds the login token on the server.
+async function fetchWishlist(): Promise<WishlistItem[]> {
+  const response = await fetch(WISHLIST_PATH);
+
+  if (!response.ok) {
+    throw new ApiError("Failed to load the wishlist", response.status);
+  }
+
+  const body: WishlistResponse = await response.json();
+  return toWishlistItems(body);
+}
+
+// The wishlist page passes the list it read on the server, so it shows right
+// away. placeholderData (not initialData) keeps that working even when the
+// header badge has already started the same query.
+export function useWishlist(serverItems?: WishlistItem[]) {
   return useQuery({
     queryKey: WISHLIST_QUERY_KEY,
-    queryFn: getWishlist,
-    enabled: isAuthenticated(),
+    queryFn: fetchWishlist,
+    placeholderData: serverItems,
+    staleTime: WISHLIST_STALE_TIME,
   });
-}
-
-// Every wishlist change refreshes the list and shows the same error message.
-function useWishlistMutation<TVariables>(
-  mutationFn: (variables: TVariables) => Promise<unknown>,
-) {
-  // Translation
-  const t = useTranslations("Wishlist");
-
-  // Context
-  const queryClient = useQueryClient();
-
-  // Mutation
-  return useMutation({
-    mutationFn,
-    onSuccess: () =>
-      queryClient.invalidateQueries({ queryKey: WISHLIST_QUERY_KEY }),
-    onError: () => toast.error(t("actionError")),
-  });
-}
-
-export function useWishlistActions() {
-  // Custom hooks
-  const add = useWishlistMutation(addToWishlist);
-  const deleteItem = useWishlistMutation(deleteWishlistItemById);
-  const clear = useWishlistMutation(clearWishlist);
-
-  return { add, deleteItem, clear };
 }

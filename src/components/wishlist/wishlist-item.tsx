@@ -2,25 +2,33 @@ import { ShoppingCart, Star, Trash2 } from "lucide-react";
 import Image from "next/image";
 import { useFormatter, useTranslations } from "next-intl";
 
-import { useWishlistActions } from "@/hooks/use-wishlist";
+import { Button } from "@/components/ui/button";
+import { useRemoveFromWishlist } from "@/hooks/use-remove-from-wishlist";
 import { Link } from "@/i18n/navigation";
-import { getFinalPrice } from "@/lib/api/products";
-import type { WishlistItem as WishlistItemData } from "@/lib/api/wishlist";
+import {
+  getFinalPrice,
+  type WishlistItem as WishlistItemData,
+} from "@/lib/api/wishlist";
 import { FOCUS_RING_CLASS_NAME } from "@/lib/styles/focus-ring";
 import { cn } from "@/lib/utils";
 
-const ACTION_BUTTON_CLASS_NAME = cn(
-  "flex h-11 items-center justify-center gap-2.5 rounded-lg px-6 leading-none font-medium transition-opacity hover:opacity-90",
-  FOCUS_RING_CLASS_NAME,
-);
+const ACTION_CLASS_NAME =
+  "flex h-11 items-center justify-center gap-2.5 rounded-lg px-6 text-base leading-none font-medium";
 
-export function WishlistItem({ item }: { item: WishlistItemData }) {
+const PRICE_OPTIONS = { maximumFractionDigits: 2 };
+const RATING_OPTIONS = { maximumFractionDigits: 1 };
+
+type WishlistItemProps = {
+  item: WishlistItemData;
+};
+
+export function WishlistItem({ item }: WishlistItemProps) {
   // Translation
   const t = useTranslations("Wishlist");
   const format = useFormatter();
 
-  // Custom hooks
-  const { deleteItem } = useWishlistActions();
+  // Mutation
+  const removeFromWishlist = useRemoveFromWishlist();
 
   // Variables
   const { product } = item;
@@ -28,17 +36,16 @@ export function WishlistItem({ item }: { item: WishlistItemData }) {
   const originalPrice = Number(product.price);
   const finalPrice = getFinalPrice(product);
   const hasDiscount = finalPrice < originalPrice;
-  const priceOptions = { maximumFractionDigits: 2 };
 
   return (
-    <li className="flex flex-wrap gap-4 border-b border-subtle pb-5 sm:flex-nowrap">
+    <li className="border-subtle flex flex-wrap gap-4 border-b pb-5 sm:flex-nowrap">
       <Image
         src={product.cover}
         alt=""
         width={117}
         height={140}
         className={cn(
-          "h-35 w-29.25 shrink-0 rounded-base object-cover",
+          "rounded-base h-35 w-29.25 shrink-0 object-cover",
           !isInStock && "opacity-25",
         )}
       />
@@ -53,17 +60,16 @@ export function WishlistItem({ item }: { item: WishlistItemData }) {
           >
             {isInStock ? t("inStock") : t("outOfStock")}
           </p>
-          <h2 className="text-xl leading-none font-semibold text-plain">
+          <h2 className="text-plain text-xl leading-none font-semibold">
             {product.title}
           </h2>
           <p className="flex items-center gap-1.5 py-0.5 text-sm leading-none">
-            {/* Fixed colors: the yellow badge keeps dark text in both themes. */}
-            <span className="flex items-center gap-1.5 rounded-base bg-warning px-1.5 py-1 font-medium text-zinc-800">
-              <Star aria-hidden="true" size={16} className="fill-current" />
+            {/* Fixed text color: the yellow badge needs dark text in both
+                themes, and no theme token stays dark in dark mode. */}
+            <span className="rounded-base bg-warning flex items-center gap-1.5 px-1.5 py-1 font-medium text-zinc-800">
+              <Star aria-hidden="true" className="size-4 fill-current" />
               {t("rating", {
-                rating: format.number(product.rating, {
-                  maximumFractionDigits: 1,
-                }),
+                rating: format.number(product.rating, RATING_OPTIONS),
               })}
             </span>
             <span className="text-info">
@@ -72,16 +78,16 @@ export function WishlistItem({ item }: { item: WishlistItemData }) {
           </p>
         </div>
 
-        <p className="flex flex-wrap items-baseline gap-2 leading-none text-plain">
+        <p className="text-plain flex flex-wrap items-baseline gap-2 leading-none">
           <span>
             <span className="text-2xl font-bold">
-              {format.number(finalPrice, priceOptions)}
+              {format.number(finalPrice, PRICE_OPTIONS)}
             </span>{" "}
             <span className="text-sm">{t("currency")}</span>
           </span>
           {hasDiscount && (
-            <del className="text-lg font-medium text-muted">
-              {format.number(originalPrice, priceOptions)}{" "}
+            <del className="text-muted text-lg font-medium">
+              {format.number(originalPrice, PRICE_OPTIONS)}{" "}
               <span className="text-sm">{t("currency")}</span>
             </del>
           )}
@@ -89,28 +95,27 @@ export function WishlistItem({ item }: { item: WishlistItemData }) {
       </div>
 
       <div className="flex w-full items-center justify-between gap-3 sm:w-auto sm:flex-col sm:items-end">
-        <button
+        <Button
           type="button"
-          onClick={() => deleteItem.mutate(item.id)}
-          disabled={deleteItem.isPending}
+          onClick={() => removeFromWishlist.mutate(item.id)}
+          disabled={removeFromWishlist.isPending}
           aria-label={t("removeItem", { title: product.title })}
-          className={cn(
-            "flex h-12 w-13 items-center justify-center rounded-lg bg-danger-fade text-danger transition-opacity hover:opacity-80 disabled:opacity-60",
-            FOCUS_RING_CLASS_NAME,
-          )}
+          className="bg-danger-fade text-danger hover:bg-danger-faint h-12 w-13"
         >
-          <Trash2 aria-hidden="true" size={20} />
-        </button>
+          <Trash2 aria-hidden="true" className="size-5" />
+        </Button>
 
         {isInStock ? (
-          // TODO: the Product List ticket owns add to cart. Connect it here.
-          <button
+          // Disabled until the cart ticket's add-to-cart hook is merged;
+          // then this button calls that hook.
+          <Button
             type="button"
-            className={cn(ACTION_BUTTON_CLASS_NAME, "bg-primary text-inverse")}
+            disabled
+            className={cn(ACTION_CLASS_NAME, "bg-primary text-inverse")}
           >
-            <ShoppingCart aria-hidden="true" size={20} />
+            <ShoppingCart aria-hidden="true" className="size-5" />
             {t("addToCart")}
-          </button>
+          </Button>
         ) : (
           <Link
             href={{
@@ -118,8 +123,9 @@ export function WishlistItem({ item }: { item: WishlistItemData }) {
               query: { categoryId: product.categoryId },
             }}
             className={cn(
-              ACTION_BUTTON_CLASS_NAME,
-              "bg-primary-fade text-primary",
+              ACTION_CLASS_NAME,
+              "bg-primary-fade text-primary transition-opacity hover:opacity-90",
+              FOCUS_RING_CLASS_NAME,
             )}
           >
             {t("exploreSimilar")}

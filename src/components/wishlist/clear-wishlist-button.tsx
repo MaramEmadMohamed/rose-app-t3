@@ -2,84 +2,87 @@
 
 import { Trash2 } from "lucide-react";
 import { useTranslations } from "next-intl";
-import { useRef } from "react";
+import { useState } from "react";
 
-import { useWishlistActions } from "@/hooks/use-wishlist";
-import { FOCUS_RING_CLASS_NAME } from "@/lib/styles/focus-ring";
+import { Button } from "@/components/ui/button";
+import {
+  Dialog,
+  DialogClose,
+  DialogContent,
+  DialogFooter,
+  DialogTitle,
+  DialogTrigger,
+} from "@/components/ui/dialog";
+import { useClearWishlist } from "@/hooks/use-clear-wishlist";
 import { cn } from "@/lib/utils";
 
-const DIALOG_BUTTON_CLASS_NAME = cn(
-  "h-11 rounded-lg px-6 leading-none font-medium",
-  FOCUS_RING_CLASS_NAME,
-);
+const DIALOG_BUTTON_CLASS_NAME = "h-11 rounded-lg px-6 text-base";
 
-export function ClearWishlistButton({ disabled }: { disabled: boolean }) {
+type ClearWishlistButtonProps = {
+  disabled: boolean;
+};
+
+export function ClearWishlistButton({ disabled }: ClearWishlistButtonProps) {
   // Translation
   const t = useTranslations("Wishlist");
 
-  // Ref
-  const dialogRef = useRef<HTMLDialogElement>(null);
+  // State
+  const [isOpen, setIsOpen] = useState(false);
 
-  // Custom hooks
-  const { clear } = useWishlistActions();
+  // Mutation
+  const clearWishlist = useClearWishlist();
 
   // Functions
-  function openDialog() {
-    dialogRef.current?.showModal();
-  }
-
-  function closeDialog() {
-    dialogRef.current?.close();
-  }
-
-  function clearWishlist() {
-    clear.mutate();
-    closeDialog();
+  // The dialog stays open until the request is done, then closes itself.
+  function confirmClear() {
+    clearWishlist.mutate(undefined, { onSuccess: () => setIsOpen(false) });
   }
 
   return (
-    <>
-      <button
-        type="button"
-        onClick={openDialog}
-        disabled={disabled}
-        className={cn(
-          "flex h-11 items-center gap-2.5 rounded-lg bg-danger px-4 leading-none text-inverse transition-opacity hover:opacity-90 disabled:bg-danger-fade disabled:text-danger disabled:hover:opacity-100",
-          FOCUS_RING_CLASS_NAME,
-        )}
-      >
-        <Trash2 aria-hidden="true" size={16} />
-        {t("clear")}
-      </button>
-
-      <dialog
-        ref={dialogRef}
-        aria-labelledby="clear-wishlist-question"
-        className="m-auto w-[min(26rem,calc(100%-2rem))] rounded-2xl bg-plain p-6 text-plain backdrop:bg-overlay"
-      >
-        <p
-          id="clear-wishlist-question"
-          className="text-xl leading-snug font-semibold"
-        >
-          {t("clearQuestion")}
-        </p>
-        <div className="mt-6 flex justify-end gap-3">
-          <button
+    <Dialog open={isOpen} onOpenChange={setIsOpen}>
+      <DialogTrigger
+        render={
+          <Button
             type="button"
-            onClick={closeDialog}
-            className={cn(DIALOG_BUTTON_CLASS_NAME, "bg-muted text-plain")}
+            disabled={disabled}
+            className="bg-danger text-inverse hover:bg-danger-saturated disabled:bg-danger-fade disabled:text-danger h-11 gap-2.5 px-4 text-base disabled:opacity-100"
+          />
+        }
+      >
+        <Trash2 aria-hidden="true" className="size-4" />
+        {t("clear")}
+      </DialogTrigger>
+
+      <DialogContent className="rounded-2xl p-6 sm:max-w-104">
+        <DialogTitle className="text-plain text-xl leading-snug font-semibold">
+          {t("clearQuestion")}
+        </DialogTitle>
+
+        <DialogFooter className="mt-2">
+          <DialogClose
+            render={
+              <Button
+                type="button"
+                variant="outline"
+                className={DIALOG_BUTTON_CLASS_NAME}
+              />
+            }
           >
             {t("cancel")}
-          </button>
-          <button
+          </DialogClose>
+          <Button
             type="button"
-            onClick={clearWishlist}
-            className={cn(DIALOG_BUTTON_CLASS_NAME, "bg-danger text-inverse")}
+            disabled={clearWishlist.isPending}
+            onClick={confirmClear}
+            className={cn(
+              "bg-danger text-inverse hover:bg-danger-saturated",
+              DIALOG_BUTTON_CLASS_NAME,
+            )}
           >
             {t("clearConfirm")}
-          </button>
-        </div>
-      </dialog>
-    </>
+          </Button>
+        </DialogFooter>
+      </DialogContent>
+    </Dialog>
   );
 }

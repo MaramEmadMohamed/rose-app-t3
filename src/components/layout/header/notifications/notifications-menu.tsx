@@ -8,9 +8,8 @@ import { useDismiss } from "@/hooks/use-dismiss";
 import { useUnreadNotificationsCount } from "@/hooks/use-notifications";
 import { cn } from "@/lib/utils";
 
+import { HeaderBadge } from "../header-badge";
 import { NotificationsPanel } from "./notifications-panel";
-
-const MAX_BADGE_COUNT = 99;
 
 export function NotificationsMenu({ triggerClassName }: { triggerClassName: string }) {
   // Translation
@@ -31,8 +30,6 @@ export function NotificationsMenu({ triggerClassName }: { triggerClassName: stri
 
   // Variables
   const hasUnread = unreadCount > 0;
-  const badgeText =
-    unreadCount > MAX_BADGE_COUNT ? `${MAX_BADGE_COUNT}+` : String(unreadCount);
 
   // Functions
   function togglePanel() {
@@ -54,14 +51,7 @@ export function NotificationsMenu({ triggerClassName }: { triggerClassName: stri
         className={cn(triggerClassName, "relative")}
       >
         <Bell aria-hidden="true" className="size-5" />
-        {hasUnread && (
-          <span
-            aria-hidden="true"
-            className="absolute -end-1 -top-1 flex h-4 min-w-4 items-center justify-center rounded-full bg-danger px-1 text-[10px] font-semibold text-white"
-          >
-            {badgeText}
-          </span>
-        )}
+        <HeaderBadge count={unreadCount} />
       </button>
 
       {isOpen && (
