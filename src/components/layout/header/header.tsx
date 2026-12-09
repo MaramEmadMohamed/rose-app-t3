@@ -5,6 +5,7 @@ import { Link } from "@/i18n/navigation";
 import { FOCUS_RING_CLASS_NAME } from "@/lib/styles/focus-ring";
 import { cn } from "@/lib/utils";
 
+import { DeliveryAddressButton } from "./delivery-address-button";
 import { HeaderSearch } from "./header-search";
 import { LanguageSwitcher } from "./language-switcher";
 import { LoginMenu } from "./login-menu";
@@ -27,6 +28,8 @@ export function Header() {
             preload
           />
         </Link>
+
+        <DeliveryAddressButton />
 
         <HeaderSearch />
 
