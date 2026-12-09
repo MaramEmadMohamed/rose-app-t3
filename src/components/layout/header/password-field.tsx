@@ -9,7 +9,12 @@ import { cn } from "@/lib/utils";
 
 import { LOGIN_INPUT_CLASS_NAME } from "./header-styles";
 
-export function PasswordField({ id }: { id: string }) {
+type PasswordFieldProps = Omit<React.ComponentProps<"input">, "type"> & {
+  id: string;
+};
+
+// The rest of the props go to the input, so a form can register it.
+export function PasswordField({ id, ...inputProps }: PasswordFieldProps) {
   // Translation
   const t = useTranslations("Header");
 
@@ -31,13 +36,14 @@ export function PasswordField({ id }: { id: string }) {
           autoComplete="current-password"
           placeholder={t("passwordPlaceholder")}
           className={cn(LOGIN_INPUT_CLASS_NAME, "pe-12")}
+          {...inputProps}
         />
         <button
           type="button"
           onClick={togglePasswordVisibility}
           aria-label={isPasswordVisible ? t("hidePassword") : t("showPassword")}
           className={cn(
-            "absolute inset-y-0 end-0 flex items-center rounded-xl px-4 text-muted hover:text-default",
+            "absolute inset-y-0 end-0 flex cursor-pointer items-center rounded-xl px-4 text-muted hover:text-default",
             FOCUS_RING_CLASS_NAME,
           )}
         >
