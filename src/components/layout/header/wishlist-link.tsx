@@ -13,8 +13,7 @@ type WishlistLinkProps = {
   className: string;
 };
 
-// The heart in the header, with the number of saved products. For a guest
-// the wishlist read fails with 401, so the number simply stays hidden.
+// For a guest the wishlist read fails with 401, so the number stays hidden.
 export function WishlistLink({ className }: WishlistLinkProps) {
   // Translation
   const t = useTranslations("Header");

@@ -4,7 +4,6 @@ type HeaderBadgeProps = {
   count: number;
 };
 
-// The small red number on a header icon (notifications, wishlist).
 // Screen readers skip it: each icon says its count in its own label.
 export function HeaderBadge({ count }: HeaderBadgeProps) {
   if (count <= 0) return null;

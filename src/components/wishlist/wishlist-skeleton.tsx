@@ -2,7 +2,6 @@ import { useTranslations } from "next-intl";
 
 const SKELETON_ROWS = 3;
 
-// Gray rows in the shape of a wishlist item, shown while the list loads.
 export function WishlistSkeleton() {
   // Translation
   const t = useTranslations("Wishlist");

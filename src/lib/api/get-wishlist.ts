@@ -8,7 +8,6 @@ import {
   type WishlistResponse,
 } from "@/lib/api/wishlist";
 
-// The wishlist page reads the list here, on the server, before it renders.
 export async function getWishlist(): Promise<WishlistItem[]> {
   const response = await fetchWithToken(WISHLIST_PATH);
 

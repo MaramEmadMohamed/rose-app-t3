@@ -18,7 +18,6 @@ export default async function WishlistPage({
   const { page } = await searchParams;
   setRequestLocale(locale);
 
-  // A guest has no wishlist, so the page sends them to log in first.
   const session = await auth();
   if (!session) redirect({ href: "/login", locale });
 
@@ -28,7 +27,10 @@ export default async function WishlistPage({
 
   return (
     <main className="flex flex-1">
-      <WishlistContent serverItems={serverItems} currentPage={Number(page)} />
+      <WishlistContent
+        serverItems={serverItems}
+        currentPage={Number.parseInt(page ?? "", 10)}
+      />
     </main>
   );
 }

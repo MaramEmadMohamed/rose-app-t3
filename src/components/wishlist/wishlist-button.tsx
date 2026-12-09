@@ -26,7 +26,7 @@ export function WishlistButton({ productId }: WishlistButtonProps) {
   const router = useRouter();
 
   // Query
-  const { data: items, error } = useWishlist();
+  const { data: items, error, isPending: isLoadingList } = useWishlist();
 
   // Mutation
   const addToWishlist = useAddToWishlist();
@@ -35,7 +35,10 @@ export function WishlistButton({ productId }: WishlistButtonProps) {
   // Variables
   const savedItem = items?.find((item) => item.product.id === productId);
   const label = savedItem ? t("remove") : t("add");
-  const isSaving = addToWishlist.isPending || removeFromWishlist.isPending;
+  // Until the list loads, the heart can't tell if the product is saved or if
+  // the user is a guest, so a click then could add the product twice.
+  const isBusy =
+    isLoadingList || addToWishlist.isPending || removeFromWishlist.isPending;
 
   // Functions
   function showLoginPrompt() {
@@ -59,7 +62,7 @@ export function WishlistButton({ productId }: WishlistButtonProps) {
     <Button
       type="button"
       onClick={toggleWishlist}
-      disabled={isSaving}
+      disabled={isBusy}
       aria-label={label}
       aria-pressed={Boolean(savedItem)}
       className={cn(

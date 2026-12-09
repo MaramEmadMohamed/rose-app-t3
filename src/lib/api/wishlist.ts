@@ -8,7 +8,7 @@ export type WishlistProduct = {
   rating: number;
   ratings: number;
   stock: number;
-  cover: string;
+  cover: string | null;
   categoryId: string;
 };
 
@@ -17,15 +17,17 @@ export type WishlistItem = {
   product: WishlistProduct;
 };
 
-// A product that was deleted from the store comes back as null.
+// If a product is deleted from the store, its item can come back without it.
 type WishlistResponseItem = {
   id: string;
   product: WishlistProduct | null;
 };
 
+// The backend sends the list as payload.wishlistItems, not payload.data like
+// the paginated lists. Swagger doesn't say, so this was checked with a real account.
 export type WishlistResponse = {
   payload: {
-    data: WishlistResponseItem[];
+    wishlistItems: WishlistResponseItem[];
   };
 };
 
@@ -39,13 +41,13 @@ export function getWishlistItemPath(itemId: string) {
 
 // Drops the items whose product was deleted, so no component has to check.
 export function toWishlistItems(response: WishlistResponse): WishlistItem[] {
-  return response.payload.data.filter(
-    (item): item is WishlistItem => item.product !== null,
+  return response.payload.wishlistItems.filter((item): item is WishlistItem =>
+    Boolean(item.product),
   );
 }
 
-// PR #7 has the same helper in lib/api/products.ts. Once it is merged, the
-// wishlist can use that one.
+// TODO: PR #7 has the same helper in lib/api/products.ts. Use that one once
+// PR #7 is merged.
 export function getFinalPrice({
   price,
   discountType,

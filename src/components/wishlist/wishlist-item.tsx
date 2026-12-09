@@ -15,6 +15,7 @@ import { cn } from "@/lib/utils";
 const ACTION_CLASS_NAME =
   "flex h-11 items-center justify-center gap-2.5 rounded-lg px-6 text-base leading-none font-medium";
 
+const IMAGE_CLASS_NAME = "rounded-base h-35 w-29.25 shrink-0";
 const PRICE_OPTIONS = { maximumFractionDigits: 2 };
 const RATING_OPTIONS = { maximumFractionDigits: 1 };
 
@@ -39,16 +40,22 @@ export function WishlistItem({ item }: WishlistItemProps) {
 
   return (
     <li className="border-subtle flex flex-wrap gap-4 border-b pb-5 sm:flex-nowrap">
-      <Image
-        src={product.cover}
-        alt=""
-        width={117}
-        height={140}
-        className={cn(
-          "rounded-base h-35 w-29.25 shrink-0 object-cover",
-          !isInStock && "opacity-25",
-        )}
-      />
+      {/* Swagger allows a product with no cover, so a gray box keeps its place. */}
+      {product.cover ? (
+        <Image
+          src={product.cover}
+          alt=""
+          width={117}
+          height={140}
+          className={cn(
+            IMAGE_CLASS_NAME,
+            "object-cover",
+            !isInStock && "opacity-25",
+          )}
+        />
+      ) : (
+        <span aria-hidden="true" className={cn(IMAGE_CLASS_NAME, "bg-muted")} />
+      )}
 
       <div className="flex min-w-0 flex-1 flex-col justify-between gap-3">
         <div className="flex flex-col gap-1.5">

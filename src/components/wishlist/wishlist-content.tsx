@@ -56,7 +56,9 @@ export function WishlistContent({
   function renderItems() {
     if (isPending) return <WishlistSkeleton />;
 
-    if (isError) {
+    // A failed refetch keeps the old list, so the error shows only when
+    // there is no list to show.
+    if (isError && !items) {
       return (
         <div className="flex flex-col items-center gap-4 py-10">
           <PanelStatusMessage
