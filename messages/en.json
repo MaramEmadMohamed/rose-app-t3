@@ -189,6 +189,7 @@
     "addSuccess": "Address added",
     "updateSuccess": "Address updated",
     "deleteSuccess": "Address deleted",
+    "selectSuccess": "Delivery address changed to {street}",
     "actionError": "Something went wrong. Please try again.",
     "loading": "Loading your addresses...",
     "countryLabel": "Country",
@@ -196,6 +197,7 @@
     "noCountry": "No country found",
     "locationError": "We couldn't find your location. Please try again, or move the pin yourself.",
     "deliverTo": "Deliver to",
-    "addDeliveryAddress": "Add an address"
+    "addDeliveryAddress": "Add an address",
+    "deliverHere": "Deliver to {title}"
   }
 }

@@ -6,20 +6,50 @@ import { useTranslations } from "next-intl";
 import { DeleteAddressDialog } from "@/components/addresses/delete-address-dialog";
 import { Button } from "@/components/ui/button";
 import type { Address } from "@/lib/api/addresses";
+import { FOCUS_RING_CLASS_NAME } from "@/lib/styles/focus-ring";
+import { cn } from "@/lib/utils";
 
 type AddressCardProps = {
   address: Address;
   onEdit: (address: Address) => void;
+  onSelect: (address: Address) => void;
+  isSelecting: boolean;
 };
 
-export function AddressCard({ address, onEdit }: AddressCardProps) {
+export function AddressCard({
+  address,
+  onEdit,
+  onSelect,
+  isSelecting,
+}: AddressCardProps) {
   // Translation
   const t = useTranslations("Addresses");
 
   return (
-    <li className="border-soft hover:border-primary-saturated relative flex flex-col gap-4 rounded-[12px] border ps-4 pe-9 pt-6 pb-5">
-      {/* The name and the buttons sit on the card border, like in Figma. */}
-      <h3 className="bg-popover text-primary-saturated absolute start-3 -top-4.5 p-1.5 text-2xl leading-none font-semibold">
+    <li
+      className={cn(
+        "border-soft hover:border-primary-saturated relative flex flex-col gap-4 rounded-[12px] border ps-4 pe-9 pt-6 pb-5",
+        // The red border marks the address orders go to, like the Work card in Figma.
+        address.isPrimary && "border-primary-saturated",
+      )}
+    >
+      {/* This button covers the whole card, so a click anywhere picks the
+          address. The edit and delete buttons come later, so they sit on top. */}
+      <button
+        type="button"
+        aria-label={t("deliverHere", { title: address.title })}
+        aria-pressed={address.isPrimary}
+        disabled={isSelecting}
+        onClick={() => onSelect(address)}
+        className={cn(
+          "absolute inset-0 cursor-pointer rounded-[12px] disabled:cursor-wait",
+          FOCUS_RING_CLASS_NAME,
+        )}
+      />
+
+      {/* The name and the buttons sit on the card border, like in Figma.
+          pointer-events-none lets a click on the name reach the card button. */}
+      <h3 className="bg-popover text-primary-saturated pointer-events-none absolute start-3 -top-4.5 p-1.5 text-2xl leading-none font-semibold">
         {address.title}
       </h3>
 
@@ -57,7 +87,7 @@ export function AddressCard({ address, onEdit }: AddressCardProps) {
           size="icon-lg"
           aria-label={t("editAddress")}
           onClick={() => onEdit(address)}
-          className="border-default bg-subtle text-plain rounded-full"
+          className="border-default bg-subtle text-plain cursor-pointer rounded-full"
         >
           <PenLine aria-hidden className="size-4.5" />
         </Button>

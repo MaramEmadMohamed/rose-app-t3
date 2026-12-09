@@ -12,9 +12,16 @@ import type { Address } from "@/lib/api/addresses";
 type AddressListProps = {
   onAdd: () => void;
   onEdit: (address: Address) => void;
+  onSelect: (address: Address) => void;
+  isSelecting: boolean;
 };
 
-export function AddressList({ onAdd, onEdit }: AddressListProps) {
+export function AddressList({
+  onAdd,
+  onEdit,
+  onSelect,
+  isSelecting,
+}: AddressListProps) {
   // Translation
   const t = useTranslations("Addresses");
 
@@ -43,7 +50,13 @@ export function AddressList({ onAdd, onEdit }: AddressListProps) {
     return (
       <ul className="flex flex-col gap-9 pe-4">
         {addresses.map((address) => (
-          <AddressCard key={address.id} address={address} onEdit={onEdit} />
+          <AddressCard
+            key={address.id}
+            address={address}
+            onEdit={onEdit}
+            onSelect={onSelect}
+            isSelecting={isSelecting}
+          />
         ))}
       </ul>
     );

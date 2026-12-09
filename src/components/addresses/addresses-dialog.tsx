@@ -5,6 +5,7 @@ import { useState } from "react";
 import { AddressForm } from "@/components/addresses/address-form";
 import { AddressList } from "@/components/addresses/address-list";
 import { Dialog, DialogContent, DialogTrigger } from "@/components/ui/dialog";
+import { useSetPrimaryAddress } from "@/hooks/use-set-primary-address";
 import type { Address } from "@/lib/api/addresses";
 
 type AddressesView =
@@ -29,6 +30,9 @@ export function AddressesDialog({
   const [isOpen, setIsOpen] = useState(false);
   const [view, setView] = useState<AddressesView>(startView);
 
+  // Mutation
+  const setPrimaryAddress = useSetPrimaryAddress();
+
   // Functions
   function handleOpenChange(open: boolean) {
     setIsOpen(open);
@@ -44,6 +48,18 @@ export function AddressesDialog({
     setView({ name: "list" });
   }
 
+  // Picking an address in the list makes it the one orders go to.
+  function selectAddress(address: Address) {
+    if (address.isPrimary) {
+      setIsOpen(false);
+      return;
+    }
+
+    setPrimaryAddress.mutate(address, {
+      onSuccess: () => setIsOpen(false),
+    });
+  }
+
   return (
     <Dialog open={isOpen} onOpenChange={handleOpenChange}>
       <DialogTrigger render={trigger} />
@@ -57,6 +73,8 @@ export function AddressesDialog({
           <AddressList
             onAdd={() => setView({ name: "add" })}
             onEdit={(address) => setView({ name: "edit", address })}
+            onSelect={selectAddress}
+            isSelecting={setPrimaryAddress.isPending}
           />
         )}
 

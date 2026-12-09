@@ -188,6 +188,7 @@
     "addSuccess": "تمت إضافة العنوان",
     "updateSuccess": "تم تعديل العنوان",
     "deleteSuccess": "تم حذف العنوان",
+    "selectSuccess": "تم تغيير عنوان التوصيل إلى {street}",
     "actionError": "حدث خطأ ما. يرجى المحاولة مرة أخرى.",
     "loading": "جاري تحميل عناوينك...",
     "countryLabel": "الدولة",
@@ -195,6 +196,7 @@
     "noCountry": "لا توجد دولة بهذا الاسم",
     "locationError": "تعذر تحديد موقعك. حاول مرة أخرى، أو حرّك الدبوس بنفسك.",
     "deliverTo": "التوصيل إلى",
-    "addDeliveryAddress": "أضف عنوانًا"
+    "addDeliveryAddress": "أضف عنوانًا",
+    "deliverHere": "التوصيل إلى {title}"
   }
 }

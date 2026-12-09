@@ -15,8 +15,8 @@ function getDeliveryAddress(addresses: Address[]) {
   return addresses.find((address) => address.isPrimary) ?? addresses[0];
 }
 
-// Opens the addresses dialog on the list, where the user adds, edits and
-// deletes. It doesn't pick an address for an order; checkout does that.
+// Opens the addresses dialog on the list, where the user picks the address
+// orders go to, or adds, edits and deletes one.
 // Guests get a 401 from /api/addresses, so the button stays hidden for them.
 export function DeliveryAddressButton() {
   // Translation
