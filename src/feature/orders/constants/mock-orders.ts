@@ -1,0 +1,72 @@
+
+import type { OrderUI } from "../types/order-ui";
+
+export const mockOrders: OrderUI[] = [
+  {
+    id: "12345",
+    createdAt: "2026-11-24T10:05:00",
+    totalPrice: 1820,
+    paymentMethod: "Cash",
+    paymentStatus: "paid",
+    deliveryStatus: "pending",
+    orderStatus: "in-progress",
+    items: [
+      {
+        id: "item-1",
+        name: "Moko Chocolate Set | Esperance Rose",
+        image: "/images/products/mock-product.png",
+        rating: 5,
+        ratingCount: 4,
+        price: 1800,
+        quantity: 1,
+      },
+      {
+        id: "item-2",
+        name: "Moko Chocolate Set | Esperance Rose",
+        image: "/images/products/mock-product.png",
+        rating: 5,
+        ratingCount: 4,
+        price: 1800,
+        quantity: 1,
+      },
+      {
+        id: "item-3",
+        name: "Moko Chocolate Set | Esperance Rose",
+        image: "/images/products/mock-product.png",
+        rating: 5,
+        ratingCount: 4,
+        price: 1800,
+        quantity: 2,
+      },
+      {
+        id: "item-4",
+        name: "Moko Chocolate Set | Esperance Rose",
+        image: "/images/products/mock-product.png",
+        rating: 5,
+        ratingCount: 4,
+        price: 1800,
+        quantity: 1,
+      },
+    ],
+  },
+  {
+    id: "12346",
+    createdAt: "2026-11-23T13:26:00",
+    totalPrice: 1820,
+    paymentMethod: "Cash",
+    paymentStatus: "pending",
+    deliveryStatus: "cancelled",
+    orderStatus: "cancelled",
+    items: [],
+  },
+  {
+    id: "12347",
+    createdAt: "2026-11-22T12:36:00",
+    totalPrice: 1820,
+    paymentMethod: "Credit Card",
+    paymentStatus: "paid",
+    deliveryStatus: "delivered",
+    orderStatus: "done",
+    items: [],
+  },
+];
