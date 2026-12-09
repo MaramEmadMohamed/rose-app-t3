@@ -16,7 +16,7 @@ import { PanelStatusMessage } from "./panel-status-message";
 import { PushOptIn } from "./push-opt-in";
 
 const ACTION_BUTTON_CLASS_NAME = cn(
-  "flex items-center gap-1.5 rounded-md p-1 transition-colors hover:text-primary-saturated disabled:cursor-not-allowed disabled:text-muted",
+  "flex cursor-pointer items-center gap-1.5 rounded-md p-1 transition-colors hover:text-primary-saturated disabled:cursor-not-allowed disabled:text-muted",
   FOCUS_RING_CLASS_NAME,
 );
 

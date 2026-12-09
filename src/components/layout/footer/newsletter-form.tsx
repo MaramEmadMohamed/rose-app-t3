@@ -78,7 +78,7 @@ export function NewsletterForm() {
             type="submit"
             disabled={isPending}
             className={cn(
-              "flex h-full items-center gap-2.5 rounded-full bg-primary-fade px-4 text-sm font-medium text-primary-saturated transition-opacity hover:opacity-90 disabled:cursor-not-allowed disabled:opacity-60 dark:bg-primary dark:text-primary-foreground",
+              "flex h-full cursor-pointer items-center gap-2.5 rounded-full bg-primary-fade px-4 text-sm font-medium text-primary-saturated transition-opacity hover:opacity-90 disabled:cursor-not-allowed disabled:opacity-60 dark:bg-primary dark:text-primary-foreground",
               FOCUS_RING_CLASS_NAME,
             )}
           >

@@ -107,7 +107,7 @@ function AddressMapContent({ location, onLocationChange }: AddressMapProps) {
           variant="outline"
           disabled={locate.isPending}
           onClick={() => locate.mutate()}
-          className="border-primary-saturated text-primary-saturated bg-plain absolute end-4 top-4 h-auto gap-2.5 rounded-xl px-3.5 py-2.5 font-semibold"
+          className="border-primary-saturated text-primary-saturated bg-plain absolute end-4 top-4 h-auto cursor-pointer gap-2.5 rounded-xl px-3.5 py-2.5 font-semibold"
         >
           <MapPinHouse aria-hidden className="size-5" />
           {t("findMyLocation")}

@@ -20,7 +20,7 @@ const STATUS_MESSAGE_KEYS = {
 } as const satisfies Record<VisibleStatus, string>;
 
 const BUTTON_CLASS_NAME = cn(
-  "shrink-0 rounded-xl px-3 py-1.5 text-sm font-medium transition-opacity hover:opacity-90 disabled:cursor-not-allowed disabled:opacity-60",
+  "shrink-0 cursor-pointer rounded-xl px-3 py-1.5 text-sm font-medium transition-opacity hover:opacity-90 disabled:cursor-not-allowed disabled:opacity-60",
   FOCUS_RING_CLASS_NAME,
 );
 

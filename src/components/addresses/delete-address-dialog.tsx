@@ -41,14 +41,15 @@ export function DeleteAddressDialog({ addressId }: DeleteAddressDialogProps) {
             type="button"
             size="icon-lg"
             aria-label={t("deleteAddress")}
-            className="bg-danger text-inverse hover:bg-danger-saturated rounded-full"
+            className="bg-danger text-inverse hover:bg-danger-saturated cursor-pointer rounded-full"
           />
         }
       >
         <Trash2 aria-hidden className="size-4.5" />
       </DialogTrigger>
 
-      <DialogContent className="flex flex-col items-center gap-7.5 rounded-2xl p-6 pt-18 sm:max-w-118.5">
+      {/* The X comes from the shared dialog, which has no hand cursor, so the cursor is set from here. */}
+      <DialogContent className="flex flex-col items-center gap-7.5 rounded-2xl p-6 pt-18 sm:max-w-118.5 [&_[data-slot=dialog-close]]:cursor-pointer">
         <span className="bg-muted flex size-26.25 items-center justify-center rounded-full">
           <span className="bg-soft text-plain flex size-17.5 items-center justify-center rounded-full">
             <Trash aria-hidden className="size-7.25" />
@@ -65,7 +66,7 @@ export function DeleteAddressDialog({ addressId }: DeleteAddressDialogProps) {
               <Button
                 type="button"
                 variant="outline"
-                className="border-default bg-subtle text-plain h-11 rounded-xl text-base"
+                className="border-default bg-subtle text-plain h-11 cursor-pointer rounded-xl text-base"
               />
             }
           >
@@ -75,7 +76,7 @@ export function DeleteAddressDialog({ addressId }: DeleteAddressDialogProps) {
             type="button"
             disabled={deleteAddress.isPending}
             onClick={confirmDelete}
-            className="bg-danger text-inverse hover:bg-danger-saturated h-11 rounded-xl text-base"
+            className="bg-danger text-inverse hover:bg-danger-saturated h-11 cursor-pointer rounded-xl text-base"
           >
             {t("confirm")}
           </Button>

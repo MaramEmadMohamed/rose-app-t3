@@ -188,7 +188,12 @@ export function AddressForm({ address, onDone }: AddressFormProps) {
             {renderError("street")}
           </Field>
 
-          <Field data-invalid={Boolean(errors.phone)}>
+          {/* The country button comes from the shared phone input, which has
+              no hand cursor, so the cursor is set from here. */}
+          <Field
+            data-invalid={Boolean(errors.phone)}
+            className="[&_button]:cursor-pointer"
+          >
             <Label htmlFor="address-phone">{t("phone")}</Label>
             <Controller
               control={control}
@@ -228,7 +233,7 @@ export function AddressForm({ address, onDone }: AddressFormProps) {
               type="button"
               aria-label={t("back")}
               onClick={() => setStep(1)}
-              className="size-8.75 rounded-full"
+              className="size-8.75 cursor-pointer rounded-full"
             >
               <ArrowLeft aria-hidden className="size-5 rtl:rotate-180" />
             </Button>
