@@ -5,7 +5,7 @@ import {
   type UpdateAddressVariables,
 } from "@/lib/api/addresses";
 import { sendWithToken } from "@/lib/api/server-api-with-token";
-import { addressSchema } from "@/lib/schemas/address-schema";
+import { addressIdSchema, addressSchema } from "@/lib/schemas/address-schema";
 import type { ActionResult } from "@/types/action-result";
 
 export async function updateAddressAction({
@@ -15,7 +15,7 @@ export async function updateAddressAction({
   // Checked again on the server, like in addAddressAction.
   const validation = addressSchema.safeParse(input);
 
-  if (!validation.success) {
+  if (!validation.success || !addressIdSchema.safeParse(id).success) {
     return { success: false, message: "Invalid address" };
   }
 

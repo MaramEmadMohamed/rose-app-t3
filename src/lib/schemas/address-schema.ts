@@ -13,11 +13,15 @@ export const addressSchema = z.object({
     .trim()
     .min(1, "phoneRequired")
     .refine((phone) => isValidPhoneNumber(phone), "phoneInvalid"),
-  latitude: z.number(),
-  longitude: z.number(),
+  latitude: z.number().min(-90).max(90),
+  longitude: z.number().min(-180).max(180),
 });
 
 export type AddressValues = z.infer<typeof addressSchema>;
+
+// The backend gives every address a uuid. The actions check it, because
+// anyone can call an action directly with any text.
+export const addressIdSchema = z.uuid();
 
 // What the add action accepts: the form fields, plus isPrimary, which the
 // form works out from the saved addresses.

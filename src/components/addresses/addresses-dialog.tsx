@@ -16,19 +16,21 @@ type AddressesDialogProps = {
   startWith?: "list" | "add";
 };
 
+function getStartView(startWith: "list" | "add"): AddressesView {
+  return startWith === "add" ? { name: "add" } : { name: "list" };
+}
+
 // One dialog for the whole flow: the list, the add form and the edit form.
 // The checkout page opens it straight on the add form.
 export function AddressesDialog({
   trigger,
   startWith = "list",
 }: AddressesDialogProps) {
-  // Variables
-  const startView: AddressesView =
-    startWith === "add" ? { name: "add" } : { name: "list" };
-
   // State
   const [isOpen, setIsOpen] = useState(false);
-  const [view, setView] = useState<AddressesView>(startView);
+  const [view, setView] = useState<AddressesView>(() =>
+    getStartView(startWith),
+  );
 
   // Mutation
   const setPrimaryAddress = useSetPrimaryAddress();
@@ -36,7 +38,7 @@ export function AddressesDialog({
   // Functions
   function handleOpenChange(open: boolean) {
     setIsOpen(open);
-    if (open) setView(startView);
+    if (open) setView(getStartView(startWith));
   }
 
   function handleFormDone() {

@@ -34,7 +34,9 @@ export function AddressList({
       return <p className="text-soft text-center">{t("loading")}</p>;
     }
 
-    if (isError) {
+    // A failed refetch keeps the old list, so the error shows only when
+    // there is no list to show.
+    if (isError && addresses.length === 0) {
       return (
         <p role="alert" className="text-danger text-center">
           {t("loadError")}

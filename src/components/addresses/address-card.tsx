@@ -85,13 +85,16 @@ export function AddressCard({
           type="button"
           variant="outline"
           size="icon-lg"
-          aria-label={t("editAddress")}
+          aria-label={t("editAddress", { title: address.title })}
           onClick={() => onEdit(address)}
           className="border-default bg-subtle text-plain cursor-pointer rounded-full"
         >
           <PenLine aria-hidden className="size-4.5" />
         </Button>
-        <DeleteAddressDialog addressId={address.id} />
+        <DeleteAddressDialog
+          addressId={address.id}
+          addressTitle={address.title}
+        />
       </div>
     </li>
   );

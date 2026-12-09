@@ -56,7 +56,7 @@ export function AddressForm({ address, onDone }: AddressFormProps) {
 
   // Mutation
   const addAddress = useAddAddress();
-  const editAddress = useUpdateAddress();
+  const updateAddress = useUpdateAddress();
 
   // Form
   const {
@@ -85,7 +85,7 @@ export function AddressForm({ address, onDone }: AddressFormProps) {
 
   // Variables
   const isEditing = Boolean(address);
-  const isSaving = addAddress.isPending || editAddress.isPending;
+  const isSaving = addAddress.isPending || updateAddress.isPending;
 
   // Functions
   function getErrorMessage(field: (typeof DETAILS_FIELDS)[number]) {
@@ -105,18 +105,20 @@ export function AddressForm({ address, onDone }: AddressFormProps) {
 
   function onSubmit(values: AddressValues) {
     if (address) {
-      editAddress.mutate(
+      updateAddress.mutate(
         { id: address.id, input: values },
         { onSuccess: onDone },
       );
       return;
     }
 
-    // The user's first address becomes the primary one.
-    addAddress.mutate(
-      { ...values, isPrimary: savedAddresses?.length === 0 },
-      { onSuccess: onDone },
-    );
+    // The new address becomes the primary one when none is primary: the first
+    // address, or the next one after the primary address was deleted.
+    const isPrimary =
+      savedAddresses !== undefined &&
+      !savedAddresses.some((saved) => saved.isPrimary);
+
+    addAddress.mutate({ ...values, isPrimary }, { onSuccess: onDone });
   }
 
   function renderError(field: (typeof DETAILS_FIELDS)[number]) {

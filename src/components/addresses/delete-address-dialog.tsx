@@ -16,9 +16,13 @@ import { useDeleteAddress } from "@/hooks/use-delete-address";
 
 type DeleteAddressDialogProps = {
   addressId: string;
+  addressTitle: string;
 };
 
-export function DeleteAddressDialog({ addressId }: DeleteAddressDialogProps) {
+export function DeleteAddressDialog({
+  addressId,
+  addressTitle,
+}: DeleteAddressDialogProps) {
   // Translation
   const t = useTranslations("Addresses");
 
@@ -40,7 +44,7 @@ export function DeleteAddressDialog({ addressId }: DeleteAddressDialogProps) {
           <Button
             type="button"
             size="icon-lg"
-            aria-label={t("deleteAddress")}
+            aria-label={t("deleteAddress", { title: addressTitle })}
             className="bg-danger text-inverse hover:bg-danger-saturated cursor-pointer rounded-full"
           />
         }
