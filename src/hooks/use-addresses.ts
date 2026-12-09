@@ -5,6 +5,7 @@ import {
   ADDRESSES_PATH,
   type Address,
   type AddressesResponse,
+  toAddress,
 } from "@/lib/api/addresses";
 
 const ADDRESSES_STALE_TIME = 60_000;
@@ -24,7 +25,7 @@ async function fetchAddresses(): Promise<Address[]> {
   }
 
   const body: AddressesResponse = await response.json();
-  return body.payload.data;
+  return body.payload.addresses.map(toAddress);
 }
 
 // A page that already read the list on the server can pass it in as
