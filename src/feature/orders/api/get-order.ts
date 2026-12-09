@@ -3,16 +3,15 @@ import "server-only";
 
 import { cookies } from "next/headers";
 
-import type { OrdersResponse } from "../types";
+import type { OrdersResponse } from "../types/order-api";
 
 const API_URL = process.env.API_URL;
 
 export async function getOrders() {
   const cookieStore = await cookies();
 
-  // عدّل الاسم لو اسم الـ cookie عندك مختلف
   const token = cookieStore.get("token")?.value;
-  
+
   if (!token) {
     throw new Error("Authentication token not found");
   }
@@ -26,14 +25,18 @@ export async function getOrders() {
     headers: {
       Authorization: `Bearer ${token}`,
     },
-    cache: "force-cache",
+    cache: "no-store",
   });
 
-    if (!response.ok) {
-        throw new Error(`Failed to fetch orders: ${response.status}`);
-    }
+  if (!response.ok) {
+    throw new Error(`Failed to fetch orders: ${response.status}`);
+  }
 
-  const result: OrdersResponse<unknown> = await response.json();
+  const result: OrdersResponse = await response.json();
+
+  if (!result.status) {
+    throw new Error("Failed to retrieve orders");
+  }
 
   return result.payload;
 }

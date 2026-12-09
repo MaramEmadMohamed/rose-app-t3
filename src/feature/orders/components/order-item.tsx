@@ -1,3 +1,4 @@
+
 import Image from "next/image";
 
 import type { OrderProductUI } from "../types/order-ui";
@@ -24,16 +25,16 @@ export function OrderItem({ item }: OrderItemProps) {
           <h3 className="truncate text-[10px] font-semibold text-[#762c2c]">
             {item.name}
           </h3>
-          <p className="mt-0.5 text-[9px] text-[#555]">
-            <span className="text-amber-500">★</span> Rating: {item.rating}/5{" "}
-            <span className="text-blue-600">({item.ratingCount} ratings)</span>
-          </p>
         </div>
 
         <div className="flex items-center justify-between gap-2 text-[9px]">
-          <span className="text-[#777]">(x{item.quantity})</span>
+          <span className="text-[#777]">
+            (x{item.quantity})
+          </span>
+
           <p className="font-medium text-[#333]">
-            {item.price.toLocaleString()} <span className="text-[#777]">EGP</span>
+            {item.price.toLocaleString()}{" "}
+            <span className="text-[#777]">EGP</span>
           </p>
         </div>
       </div>

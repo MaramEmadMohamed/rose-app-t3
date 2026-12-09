@@ -1,10 +1,21 @@
 
+export type OrderStatus =
+  | "in-progress"
+  | "cancelled"
+  | "done"
+  | "unknown";
+
+export type PaymentStatus =
+  | "paid"
+  | "pending"
+  | "processing"
+  | "failed"
+  | "unknown";
+
 export interface OrderProductUI {
   id: string;
   name: string;
   image: string;
-  rating: number;
-  ratingCount: number;
   price: number;
   quantity: number;
 }
@@ -15,11 +26,13 @@ export interface OrderUI {
   totalPrice: number;
 
   paymentMethod: string;
-  paymentStatus: "paid" | "pending" | "failed";
+  paymentStatus: PaymentStatus;
 
-  deliveryStatus: "pending" | "delivered" | "cancelled";
+  orderStatus: OrderStatus;
 
-  orderStatus: "in-progress" | "cancelled" | "done";
+  address: string;
+  phone: string;
+  notes: string | null;
 
   items: OrderProductUI[];
 }
