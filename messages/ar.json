@@ -194,8 +194,11 @@
     "searchCountry": "ابحث عن دولة",
     "noCountry": "لا توجد دولة بهذا الاسم",
     "locationError": "تعذر تحديد موقعك. حاول مرة أخرى، أو حرّك الدبوس بنفسك.",
+    "locationDenied": "لقد منعت الوصول إلى موقعك. اسمح به من علامة القفل بجانب عنوان الموقع، أو حرّك الدبوس بنفسك.",
     "deliverTo": "التوصيل إلى",
     "addDeliveryAddress": "أضف عنوانًا",
-    "deliverHere": "التوصيل إلى {title}"
+    "deliverHere": "التوصيل هنا: {title}",
+    "deliverHereButton": "التوصيل هنا",
+    "deliveringHere": "يتم التوصيل هنا"
   }
 }

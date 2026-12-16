@@ -1,6 +1,7 @@
 "use client";
 
 import { ChevronDown, MapPin } from "lucide-react";
+import { SessionProvider, useSession } from "next-auth/react";
 import { useTranslations } from "next-intl";
 
 import { AddressesDialog } from "@/components/addresses/addresses-dialog";
@@ -17,13 +18,18 @@ function getDeliveryAddress(addresses: Address[]) {
 
 // Opens the addresses dialog on the list, where the user picks the address
 // orders go to, or adds, edits and deletes one.
-// Guests get a 401 from /api/addresses, so the button stays hidden for them.
-export function DeliveryAddressButton() {
+function DeliveryAddressContent() {
   // Translation
   const t = useTranslations("Addresses");
 
+  // Session
+  const { status } = useSession();
+
   // Query
-  const { data: addresses } = useAddresses();
+  // A guest would only get a 401, so the list is asked for after login only.
+  const { data: addresses } = useAddresses({
+    enabled: status === "authenticated",
+  });
 
   if (!addresses) return null;
 
@@ -55,5 +61,15 @@ export function DeliveryAddressButton() {
         </button>
       }
     />
+  );
+}
+
+// useSession needs a SessionProvider above it, and the layout has none yet,
+// so the button brings its own. Remove it once the layout gets one.
+export function DeliveryAddressButton() {
+  return (
+    <SessionProvider>
+      <DeliveryAddressContent />
+    </SessionProvider>
   );
 }

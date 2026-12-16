@@ -52,7 +52,8 @@ export function AddressForm({ address, onDone }: AddressFormProps) {
   const [step, setStep] = useState<1 | 2>(1);
 
   // Query
-  const { data: savedAddresses } = useAddresses();
+  const { data: savedAddresses, isPending: isLoadingAddresses } =
+    useAddresses();
 
   // Mutation
   const addAddress = useAddAddress();
@@ -86,6 +87,9 @@ export function AddressForm({ address, onDone }: AddressFormProps) {
   // Variables
   const isEditing = Boolean(address);
   const isSaving = addAddress.isPending || updateAddress.isPending;
+  // A new address needs the saved list to know if it becomes the primary one,
+  // so Add waits until the list has loaded.
+  const isWaitingForList = !isEditing && isLoadingAddresses;
 
   // Functions
   function getErrorMessage(field: (typeof DETAILS_FIELDS)[number]) {
@@ -113,10 +117,9 @@ export function AddressForm({ address, onDone }: AddressFormProps) {
     }
 
     // The new address becomes the primary one when none is primary: the first
-    // address, or the next one after the primary address was deleted.
-    const isPrimary =
-      savedAddresses !== undefined &&
-      !savedAddresses.some((saved) => saved.isPrimary);
+    // address, or the next one after the primary address was deleted. If the
+    // list failed to load, it counts as "no primary" too.
+    const isPrimary = !savedAddresses?.some((saved) => saved.isPrimary);
 
     addAddress.mutate({ ...values, isPrimary }, { onSuccess: onDone });
   }
@@ -251,7 +254,7 @@ export function AddressForm({ address, onDone }: AddressFormProps) {
 
           <Button
             type="submit"
-            disabled={isSaving}
+            disabled={isSaving || isWaitingForList}
             className={FORM_BUTTON_CLASS_NAME}
           >
             {isEditing ? t("updateSubmit") : t("addSubmit")}

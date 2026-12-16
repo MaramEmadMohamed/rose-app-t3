@@ -23,10 +23,6 @@ type AddressMapProps = {
   onLocationChange: (location: MapLocation) => void;
 };
 
-type GeolocationResponse = {
-  location: google.maps.LatLngLiteral;
-};
-
 const GOOGLE_MAPS_API_KEY = process.env.NEXT_PUBLIC_GOOGLE_MAPS_API_KEY ?? "";
 
 // A draggable marker needs a map ID. DEMO_MAP_ID is Google's ID for testing,
@@ -34,21 +30,33 @@ const GOOGLE_MAPS_API_KEY = process.env.NEXT_PUBLIC_GOOGLE_MAPS_API_KEY ?? "";
 const GOOGLE_MAPS_MAP_ID =
   process.env.NEXT_PUBLIC_GOOGLE_MAPS_MAP_ID ?? "DEMO_MAP_ID";
 
-const GEOLOCATION_URL = `https://www.googleapis.com/geolocation/v1/geolocate?key=${GOOGLE_MAPS_API_KEY}`;
 const MAP_ZOOM = 15;
 
-// Find My Location asks Google's Geolocation API, not the browser.
-async function locateUser(): Promise<MapLocation> {
-  const response = await fetch(GEOLOCATION_URL, {
-    method: "POST",
-    headers: { "Content-Type": "application/json" },
-    body: JSON.stringify({ considerIp: true }),
+// Find My Location follows the "my location" sample in the Google Maps docs:
+// the browser asks the user first, and only then gives the position.
+// enableHighAccuracy uses the phone's GPS, so the pin lands on the street.
+function locateUser(): Promise<MapLocation> {
+  return new Promise((resolve, reject) => {
+    if (!navigator.geolocation) {
+      reject(new Error("This browser can't share its location"));
+      return;
+    }
+
+    navigator.geolocation.getCurrentPosition(
+      ({ coords }) =>
+        resolve({ latitude: coords.latitude, longitude: coords.longitude }),
+      reject,
+      { enableHighAccuracy: true },
+    );
   });
+}
 
-  if (!response.ok) throw new Error("Geolocation failed");
-
-  const { location }: GeolocationResponse = await response.json();
-  return { latitude: location.lat, longitude: location.lng };
+// True when the user pressed "Block" on the browser's permission prompt.
+function isPermissionDenied(error: unknown) {
+  return (
+    error instanceof GeolocationPositionError &&
+    error.code === error.PERMISSION_DENIED
+  );
 }
 
 function AddressMapContent({ location, onLocationChange }: AddressMapProps) {
@@ -116,7 +124,9 @@ function AddressMapContent({ location, onLocationChange }: AddressMapProps) {
 
       {locate.isError && (
         <p role="alert" className="text-danger text-sm">
-          {t("locationError")}
+          {isPermissionDenied(locate.error)
+            ? t("locationDenied")
+            : t("locationError")}
         </p>
       )}
     </>

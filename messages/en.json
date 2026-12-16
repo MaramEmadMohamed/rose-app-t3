@@ -195,8 +195,11 @@
     "searchCountry": "Search country",
     "noCountry": "No country found",
     "locationError": "We couldn't find your location. Please try again, or move the pin yourself.",
+    "locationDenied": "You blocked location access. Allow it from the lock icon next to the site address, or move the pin yourself.",
     "deliverTo": "Deliver to",
     "addDeliveryAddress": "Add an address",
-    "deliverHere": "Deliver to {title}"
+    "deliverHere": "Deliver here: {title}",
+    "deliverHereButton": "Deliver here",
+    "deliveringHere": "Delivering here"
   }
 }

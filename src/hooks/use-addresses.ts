@@ -28,13 +28,16 @@ async function fetchAddresses(): Promise<Address[]> {
   return body.payload.addresses.map(toAddress);
 }
 
-// A page that already read the list on the server can pass it in as
-// initialData, so the list shows without a second request.
-export function useAddresses(initialData?: Address[]) {
+type UseAddressesOptions = {
+  // false skips the request, like for a guest who would only get a 401.
+  enabled?: boolean;
+};
+
+export function useAddresses({ enabled }: UseAddressesOptions = {}) {
   return useQuery({
     queryKey: addressKeys.list(),
     queryFn: fetchAddresses,
-    initialData,
     staleTime: ADDRESSES_STALE_TIME,
+    enabled,
   });
 }
