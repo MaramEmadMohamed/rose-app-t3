@@ -1,7 +1,7 @@
 import { FOCUS_RING_CLASS_NAME } from "@/lib/styles/focus-ring";
 
 // Shared by every clickable item in the top bar (Login, icons, language).
-export const HEADER_CONTROL_CLASS_NAME = `rounded-md transition-colors hover:text-primary-saturated ${FOCUS_RING_CLASS_NAME}`;
+export const HEADER_CONTROL_CLASS_NAME = `cursor-pointer rounded-md transition-colors hover:text-primary-saturated ${FOCUS_RING_CLASS_NAME}`;
 
 export const HEADER_DIVIDER_CLASS_NAME = "border-s border-muted";
 

@@ -11,7 +11,7 @@ import { FOCUS_RING_CLASS_NAME } from "@/lib/styles/focus-ring";
 import { cn } from "@/lib/utils";
 
 const MENU_ITEM_CLASS_NAME = cn(
-  "flex items-center gap-2.5 rounded-md py-1.5 text-sm font-medium text-plain transition-colors hover:text-primary-saturated disabled:cursor-not-allowed disabled:text-muted",
+  "flex cursor-pointer items-center gap-2.5 rounded-md py-1.5 text-sm font-medium text-plain transition-colors hover:text-primary-saturated disabled:cursor-not-allowed disabled:text-muted",
   FOCUS_RING_CLASS_NAME,
 );
 
@@ -68,7 +68,7 @@ export function NotificationItem({ notification }: { notification: Notification 
             aria-expanded={isMenuOpen}
             aria-label={t("optionsLabel")}
             className={cn(
-              "rounded-md p-0.5 text-soft transition-colors hover:bg-muted",
+              "cursor-pointer rounded-md p-0.5 text-soft transition-colors hover:bg-muted",
               FOCUS_RING_CLASS_NAME,
             )}
           >
