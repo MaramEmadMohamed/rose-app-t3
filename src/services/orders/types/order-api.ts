@@ -1,8 +1,8 @@
-
 export interface OrderApiProduct {
   id: string;
   title: string;
   cover: string;
+  rating?: number | null;
 }
 
 export interface OrderApiItem {
@@ -12,6 +12,7 @@ export interface OrderApiItem {
   quantity: number;
   price: string;
   createdAt: string;
+  rating?: number | null;
   product: OrderApiProduct;
 }
 
@@ -31,6 +32,7 @@ export interface OrderApi {
   status: string;
   paymentMethod: string;
   paymentStatus: string;
+  deliveryStatus?: string | null;
   subtotal: string;
   discount: string;
   shipping: string;
